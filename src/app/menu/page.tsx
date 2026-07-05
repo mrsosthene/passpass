@@ -1,0 +1,260 @@
+"use client";
+
+import React, { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import Navbar from "@/components/Navbar";
+import FullMenu from "@/components/FullMenu";
+import CartSidebar, { CartItem } from "@/components/CartSidebar";
+import OrderModal from "@/components/OrderModal";
+import { MenuItem } from "@/data/menu";
+
+export default function MenuPage() {
+  return (
+    <Suspense
+      fallback={
+        <div style={{ textAlign: "center", padding: "120px 24px", color: "var(--gold)", fontFamily: "var(--font-sans)", background: "#050506", minHeight: "100vh" }}>
+          Chargement de la page...
+        </div>
+      }
+    >
+      <MenuPageContent />
+    </Suspense>
+  );
+}
+
+function MenuPageContent() {
+  const searchParams = useSearchParams();
+  const activeTab = searchParams.get("tab") || "plats-senegalais";
+
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isOrderOpen, setIsOrderOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  // Mark as client-side to avoid hydration warnings
+  useEffect(() => {
+    setIsClient(true);
+    const saved = localStorage.getItem("passpass_cart");
+    if (saved) {
+      try {
+        setCartItems(JSON.parse(saved));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  }, []);
+
+  // Save cart to localStorage whenever it changes
+  useEffect(() => {
+    if (isClient) {
+      localStorage.setItem("passpass_cart", JSON.stringify(cartItems));
+    }
+  }, [cartItems, isClient]);
+
+  // Add item to cart
+  const handleAddToCart = (item: MenuItem & { customDetails?: string }) => {
+    setCartItems((prevItems) => {
+      const existingIdx = prevItems.findIndex(
+        (prevItem) =>
+          prevItem.id === item.id && prevItem.customDetails === item.customDetails
+      );
+
+      if (existingIdx > -1) {
+        const newItems = [...prevItems];
+        newItems[existingIdx].quantity += 1;
+        return newItems;
+      } else {
+        return [
+          ...prevItems,
+          {
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: 1,
+            customDetails: item.customDetails,
+          },
+        ];
+      }
+    });
+
+    setIsCartOpen(true);
+  };
+
+  // Update quantity in cart
+  const handleUpdateQuantity = (
+    id: string,
+    customDetails: string | undefined,
+    delta: number
+  ) => {
+    setCartItems((prevItems) =>
+      prevItems
+        .map((item) => {
+          if (item.id === id && item.customDetails === customDetails) {
+            return { ...item, quantity: item.quantity + delta };
+          }
+          return item;
+        })
+        .filter((item) => item.quantity > 0)
+    );
+  };
+
+  // Remove item from cart
+  const handleRemoveItem = (id: string, customDetails: string | undefined) => {
+    setCartItems((prevItems) =>
+      prevItems.filter(
+        (item) => !(item.id === id && item.customDetails === customDetails)
+      )
+    );
+  };
+
+  const handleClearCart = () => {
+    setCartItems([]);
+  };
+
+  const handleOpenCheckout = () => {
+    setIsCartOpen(false);
+    setIsOrderOpen(true);
+  };
+
+  const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+  return (
+    <>
+      {/* Visual Accents - Left & Right Marble Veins */}
+      <div className="marble-border marble-border-left" />
+      <div className="marble-border marble-border-right" />
+
+      {/* Main Header / Navbar */}
+      <Navbar
+        cartCount={totalCartCount}
+        onCartToggle={() => setIsCartOpen(!isCartOpen)}
+        onOrderToggle={() => setIsOrderOpen(true)}
+        activeTab={activeTab}
+      />
+
+      <main style={{ minHeight: "80vh" }}>
+        <FullMenu onAddToCart={handleAddToCart} onOrderClick={() => setIsOrderOpen(true)} />
+      </main>
+
+      {/* Footer */}
+      <footer style={styles.footer}>
+        <div className="container" style={styles.footerContainer}>
+          <div style={styles.footerTop}>
+            <div style={styles.footerBrand}>
+              <h3 style={styles.brandTitle}>Pass-Pass Restaurant</h3>
+              <p style={styles.brandMotto}>Cuisine sénégalaise authentique, poulet frit croustillant et cocktails frais</p>
+            </div>
+            <div style={styles.footerContact}>
+              <h4 style={styles.contactTitle}>Contact & Commandes</h4>
+              <p style={styles.contactText}>Téléphone : +221 XX XXX XX XX</p>
+              <p style={styles.contactText}>Dakar, Sénégal</p>
+            </div>
+          </div>
+          <div style={styles.footerBottom}>
+            <p>&copy; {new Date().getFullYear()} Pass-Pass Restaurant. Tous droits réservés.</p>
+            <p style={styles.creditText}>Fait avec ❤️ au Sénégal</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Interactive Cart Sidebar */}
+      <CartSidebar
+        isOpen={isCartOpen}
+        cartItems={cartItems}
+        onClose={() => setIsCartOpen(false)}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveItem={handleRemoveItem}
+        onCheckout={handleOpenCheckout}
+      />
+
+      {/* Checkout and Table Booking Modal */}
+      <OrderModal
+        isOpen={isOrderOpen}
+        cartItems={cartItems}
+        onClose={() => setIsOrderOpen(false)}
+        onClearCart={handleClearCart}
+      />
+    </>
+  );
+}
+
+const styles: Record<string, React.CSSProperties> = {
+  footer: {
+    borderTop: "1px solid rgba(197, 168, 128, 0.12)",
+    padding: "60px 0 30px 0",
+    marginTop: "80px",
+    position: "relative",
+    zIndex: 20,
+    background: "rgba(5, 5, 7, 0.85)",
+    backdropFilter: "blur(6px)",
+  },
+  footerContainer: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "40px",
+  },
+  footerTop: {
+    display: "flex",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: "36px",
+  },
+  footerBrand: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+  },
+  brandTitle: {
+    fontSize: "1.6rem",
+    color: "#FFFFFF",
+    textShadow: "0 1px 3px rgba(0, 0, 0, 0.5)",
+  },
+  brandMotto: {
+    fontFamily: "var(--font-sans)",
+    fontSize: "0.9rem",
+    color: "#FFFFFF",
+    textShadow: "0 1px 2px rgba(0, 0, 0, 0.4)",
+    opacity: 0.8,
+    fontWeight: "300",
+  },
+  footerContact: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+  },
+  contactTitle: {
+    fontFamily: "var(--font-sans)",
+    fontSize: "0.95rem",
+    textTransform: "uppercase",
+    color: "#FFFFFF",
+    textShadow: "0 1px 3px rgba(0, 0, 0, 0.5)",
+    letterSpacing: "0.05em",
+    marginBottom: "4px",
+  },
+  contactText: {
+    fontFamily: "var(--font-sans)",
+    fontSize: "0.9rem",
+    color: "#FFFFFF",
+    textShadow: "0 1px 2px rgba(0, 0, 0, 0.4)",
+    opacity: 0.8,
+    fontWeight: "300",
+  },
+  footerBottom: {
+    borderTop: "1px solid rgba(255, 255, 255, 0.05)",
+    paddingTop: "24px",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "12px",
+    fontFamily: "var(--font-sans)",
+    fontSize: "0.8rem",
+    color: "#FFFFFF",
+    textShadow: "0 1px 2px rgba(0, 0, 0, 0.4)",
+    opacity: 0.7,
+  },
+  creditText: {
+    color: "#FFFFFF",
+    opacity: 0.85,
+  },
+};
