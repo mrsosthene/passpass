@@ -42,15 +42,17 @@ export default function Navbar({
 
   const handleNavClick = (label: string, action: () => void, targetTab?: string) => {
     setIsMobileMenuOpen(false);
-    if (pathname === "/menu") {
+    if (pathname === "/") {
       if (targetTab) {
-        router.push(`/menu?tab=${targetTab}`);
+        router.push(`/?tab=${targetTab}`);
       } else if (label === "ACCUEIL") {
-        router.push("/");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     } else {
       if (targetTab) {
-        router.push(`/menu?tab=${targetTab}`);
+        router.push(`/?tab=${targetTab}`);
+      } else if (label === "ACCUEIL") {
+        router.push("/");
       } else {
         action();
       }
@@ -103,7 +105,7 @@ export default function Navbar({
             { label: "BOISSONS", action: () => { }, targetTab: "boissons" },
           ].map(({ label, action, targetTab }) => {
             const isActive =
-              pathname === "/menu" &&
+              pathname === "/" &&
               ((label === "MENU" && activeTab === "plats-senegalais") ||
                 (label === "PIZZAS" && activeTab === "pizzas") ||
                 (label === "FAST FOOD" && activeTab === "fast-food") ||
@@ -175,7 +177,7 @@ export default function Navbar({
             { label: "BOISSONS", action: () => { }, targetTab: "boissons" },
           ].map(({ label, action, targetTab }) => {
             const isActive =
-              pathname === "/menu" &&
+              pathname === "/" &&
               ((label === "MENU" && activeTab === "plats-senegalais") ||
                 (label === "PIZZAS" && activeTab === "pizzas") ||
                 (label === "FAST FOOD" && activeTab === "fast-food") ||

@@ -226,7 +226,7 @@ export default function FullMenu({ onAddToCart, onOrderClick }: FullMenuProps) {
   }, [activeDrinkTab]);
 
   const handleFoodTabChange = (tabId: string) => {
-    router.push(`/menu?tab=${tabId}`);
+    router.push(`/?tab=${tabId}`);
   };
 
   const handleDrinkTabChange = (tabId: string) => {
@@ -348,13 +348,21 @@ export default function FullMenu({ onAddToCart, onOrderClick }: FullMenuProps) {
               <div className="fbx-split-plate-wrapper">
                 <div className="fbx-full-plate-outer fbx-full-plate-outer-left">
                   <div className="fbx-full-plate">
-                    <img src={getItemImage(leftFoodItem)} alt={leftFoodItem.name} className="fbx-full-plate-img" />
+                    <img
+                      src={getItemImage(leftFoodItem)}
+                      alt={leftFoodItem.name}
+                      className={`fbx-full-plate-img ${leftFoodItem.id.includes("brunch") ? "fbx-brunch-img" : ""}`}
+                    />
                   </div>
                 </div>
 
                 <div className="fbx-full-plate-outer fbx-full-plate-outer-right">
                   <div className="fbx-full-plate">
-                    <img src={getItemImage(rightFoodItem)} alt={rightFoodItem.name} className="fbx-full-plate-img" />
+                    <img
+                      src={getItemImage(rightFoodItem)}
+                      alt={rightFoodItem.name}
+                      className={`fbx-full-plate-img ${rightFoodItem.id.includes("brunch") ? "fbx-brunch-img" : ""}`}
+                    />
                   </div>
                 </div>
 
@@ -411,7 +419,11 @@ export default function FullMenu({ onAddToCart, onOrderClick }: FullMenuProps) {
                         <polyline points="15 18 9 12 15 6" />
                       </svg>
                     </button>
-                    <img src={getItemImage(leftFoodItem)} alt={leftFoodItem.name} className="fbx-mobile-item-img" />
+                    <img
+                      src={getItemImage(leftFoodItem)}
+                      alt={leftFoodItem.name}
+                      className={`fbx-mobile-item-img ${leftFoodItem.id.includes("brunch") ? "fbx-brunch-img" : ""}`}
+                    />
                     <button
                       type="button"
                       className="fbx-mobile-img-nav-btn right"
@@ -448,7 +460,11 @@ export default function FullMenu({ onAddToCart, onOrderClick }: FullMenuProps) {
                         <polyline points="15 18 9 12 15 6" />
                       </svg>
                     </button>
-                    <img src={getItemImage(rightFoodItem)} alt={rightFoodItem.name} className="fbx-mobile-item-img" />
+                    <img
+                      src={getItemImage(rightFoodItem)}
+                      alt={rightFoodItem.name}
+                      className={`fbx-mobile-item-img ${rightFoodItem.id.includes("brunch") ? "fbx-brunch-img" : ""}`}
+                    />
                     <button
                       type="button"
                       className="fbx-mobile-img-nav-btn right"

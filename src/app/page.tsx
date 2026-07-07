@@ -1,11 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import React, { useState, useEffect, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import FeaturedDishes from "@/components/FeaturedDishes";
-import MenuGrid from "@/components/MenuGrid";
+import FullMenu from "@/components/FullMenu";
 import CartSidebar, { CartItem } from "@/components/CartSidebar";
 import OrderModal from "@/components/OrderModal";
 import ItemDetailModal from "@/components/ItemDetailModal";
@@ -13,7 +11,24 @@ import FloatingContact from "@/components/FloatingContact";
 import { MenuItem } from "@/data/menu";
 
 export default function Home() {
+  return (
+    <Suspense
+      fallback={
+        <div className="menu-page-dark" style={{ textAlign: "center", padding: "120px 24px", color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-sans)", minHeight: "100vh" }}>
+          Chargement de la carte...
+        </div>
+      }
+    >
+      <HomePageContent />
+    </Suspense>
+  );
+}
+
+function HomePageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const activeTab = searchParams.get("tab") || "plats-senegalais";
+
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isOrderOpen, setIsOrderOpen] = useState(false);
@@ -118,14 +133,6 @@ export default function Home() {
     setCartItems([]);
   };
 
-  // Navigation action handlers
-  const handleScrollToMenu = () => {
-    const el = document.getElementById("menu");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   const handleOpenCheckout = () => {
     setIsCartOpen(false);
     setIsOrderOpen(true);
@@ -140,7 +147,7 @@ export default function Home() {
   return (
     <>
       {/* Symmetrical framing and landing contents reveal wrapper */}
-      <div className="app-content-container welcome-dismissed">
+      <div className="menu-page-dark welcome-dismissed">
         {/* Visual Accents - Left & Right Marble Veins from reference design */}
         <div className="marble-border marble-border-left" />
         <div className="marble-border marble-border-right" />
@@ -150,27 +157,12 @@ export default function Home() {
           cartCount={totalCartCount}
           onCartToggle={() => setIsCartOpen(!isCartOpen)}
           onOrderToggle={() => setIsOrderOpen(true)}
+          activeTab={activeTab}
         />
 
         {/* Main Scroll Content */}
-        <main>
-          {/* Card 1 Layout: Hero section showcasing Tiebou Diène */}
-          <HeroSection
-            onExploreClick={handleScrollToMenu}
-            onOrderClick={() => setIsOrderOpen(true)}
-          />
-
-          {/* Card 2 & 3 Layouts: Staggered featured list of best sellers */}
-          <FeaturedDishes
-            onAddToCart={handleAddToCart}
-            onOrderClick={() => setIsOrderOpen(true)}
-          />
-
-          {/* Categories Grid Menu */}
-          <MenuGrid
-            onAddToCart={handleAddToCart}
-            onOrderClick={() => setIsOrderOpen(true)}
-          />
+        <main style={{ minHeight: "80vh" }}>
+          <FullMenu onAddToCart={handleAddToCart} onOrderClick={() => setIsOrderOpen(true)} />
         </main>
 
         {/* Footer */}

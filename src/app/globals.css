@@ -1946,9 +1946,14 @@ p {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transition: transform 0.4s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.fbx-brunch-img {
   border-radius: 32px;
   overflow: hidden;
-  transition: transform 0.4s ease;
 }
 
 /* Hover effects: slightly scale up and rotate */
@@ -2308,6 +2313,8 @@ p {
   height: 100%;
   object-fit: contain;
   transition: transform 0.4s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* Hover effects for drinks */
