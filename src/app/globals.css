@@ -898,6 +898,7 @@ p {
   opacity: 0;
   transform: scale(0.96) translateY(10px);
   animation: welcomeImageReveal 2.0s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  background: transparent;
 }
 
 .welcome-plate-img {
@@ -909,6 +910,10 @@ p {
   height: auto;
   max-height: 65vh;
   object-fit: contain;
+  background: transparent;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
 }
 
 /* Footer Typography & Brand */
@@ -1940,6 +1945,8 @@ p {
   height: 100%;
   position: relative;
   filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.4));
+  -webkit-filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.4));
+  background: transparent;
 }
 
 .fbx-full-plate-img {
@@ -1949,6 +1956,8 @@ p {
   transition: transform 0.4s ease;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  background: transparent;
+  -webkit-transform: translateZ(0);
 }
 
 .fbx-brunch-img {
@@ -2298,6 +2307,8 @@ p {
   justify-content: center;
   transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
   filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+  -webkit-filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+  background: transparent;
 }
 
 .fbx-glass-outer-left {
@@ -2315,6 +2326,8 @@ p {
   transition: transform 0.4s ease;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  background: transparent;
+  -webkit-transform: translateZ(0);
 }
 
 /* Hover effects for drinks */
@@ -2719,6 +2732,7 @@ p {
   animation: welcomePlateReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
   opacity: 0;
   transform: scale(0.9) rotate(-8deg);
+  background: transparent;
 }
 
 .poster-plate-img {
@@ -2727,7 +2741,12 @@ p {
   max-height: 60vh;
   object-fit: contain;
   filter: drop-shadow(0 20px 40px rgba(10, 20, 5, 0.7));
+  -webkit-filter: drop-shadow(0 20px 40px rgba(10, 20, 5, 0.7));
   animation: plateFloat 6s infinite ease-in-out;
+  background: transparent;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
 }
 
 /* Footer info blocks */
@@ -2990,7 +3009,9 @@ p {
   justify-content: center;
   margin-bottom: 16px;
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+  -webkit-filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
   position: relative; /* Anchor for absolute positioned nav arrows */
+  background: transparent;
 }
 
 /* Image-level circular nav buttons */
@@ -3035,6 +3056,9 @@ p {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  background: transparent;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .fbx-mobile-item-glass-wrap {
@@ -3046,6 +3070,9 @@ p {
 .fbx-mobile-glass-img {
   width: 100%;
   height: 100%;
+  background: transparent;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .fbx-mobile-item-details {
