@@ -27,19 +27,19 @@ export default function MenuGrid({ onAddToCart, onOrderClick }: MenuGridProps) {
 
   // List of specialties to highlight (11 items)
   const specialtiesDefinition = [
-    { id: "tiebou-diene", img: "/tiebou-diene.png", label: "TIEBOU DIÈNE" },
-    { id: "big-pass-pass", img: "/fast-food-platter.png", label: "LE BIG PASS PASS" },
-    { id: "yassa-poulet", img: "/ramen-bowl-1.png", label: "YASSA POULET" },
-    { id: "salade-cesar", img: "/ramen-small-2.png", label: "SALADE CÉSAR" },
-    { id: "mojito-classique", img: "/signature-cocktail.png", label: "MOJITO CLASSIQUE" },
-    { id: "yassa-poisson", img: "/ramen-bowl-2.png", label: "YASSA POISSON" },
-    { id: "brunch-solo", img: "/ramen-bowl-3.png", label: "BRUNCH SOLO" },
-    { id: "ataya", img: "/tea-glass.png", label: "ATAYA TRADITIONNEL" },
-    { id: "chicken-burger-double", img: "/ramen-bowl-4.png", label: "CHICKEN BURGER" },
-    { id: "bissap-rouge", img: "/signature-cocktail.png", label: "BISSAP ROUGE" },
-    { id: "mborokhe", img: "/ramen-small-1.png", label: "MBOROKHÉ" },
-    { id: "pizza-reine", img: "/pizza-reine.png", label: "PIZZA REINE" },
-    { id: "pizza-fruits-de-mer", img: "/pizza-fruits-de-mer.png", label: "PIZZA FRUITS DE MER" },
+    { id: "tiebou-diene", img: "/images/plats-senegalais/tiebou-diene.png", label: "TIEBOU DIÈNE" },
+    { id: "big-pass-pass", img: "/images/fast-food/big-pass-pass.png", label: "LE BIG PASS PASS" },
+    { id: "yassa-poulet", img: "/images/plats-senegalais/yassa-poulet.png", label: "YASSA POULET" },
+    { id: "salade-cesar", img: "/images/salades/salade-cesar1.png", label: "SALADE CÉSAR" },
+    { id: "mojito-classique", img: "/images/boissons/jus-cocktails/mojitho-classique.png", label: "MOJITO CLASSIQUE" },
+    { id: "yassa-poisson", img: "/images/plats-senegalais/yassa-poisson.png", label: "YASSA POISSON" },
+    { id: "brunch-solo", img: "/images/brunch/brunch-solo.jpg", label: "BRUNCH SOLO" },
+    { id: "ataya", img: "/images/boissons/chauds/ataya.png", label: "ATAYA TRADITIONNEL" },
+    { id: "chicken-burger-double", img: "/images/fast-food/chicken-burger-double.png", label: "CHICKEN BURGER" },
+    { id: "bissap-rouge", img: "/images/boissons/jus-locaux/bisap-rouge.png", label: "BISSAP ROUGE" },
+    { id: "mborokhe", img: "/images/plats-senegalais/mborokhe.png", label: "MBOROKHÉ" },
+    { id: "pizza-reine", img: "/images/pizzas/pizza-reine.png", label: "PIZZA REINE" },
+    { id: "pizza-fruits-de-mer", img: "/images/pizzas/pizza-fruits-de-mer.png", label: "PIZZA FRUITS DE MER" },
   ];
 
   const flatItems = menuData.flatMap((cat) => cat.items);
@@ -109,7 +109,7 @@ export default function MenuGrid({ onAddToCart, onOrderClick }: MenuGridProps) {
                     <div style={styles.priceTag}>{item.price.toLocaleString("fr-FR")} F CFA</div>
                     
                     <div style={styles.btnGroup}>
-                      <button className="gold-btn gold-btn-solid" onClick={onOrderClick} style={styles.btn}>
+                      <button className="gold-btn gold-btn-solid" onClick={() => onAddToCart(item)} style={styles.btn}>
                         Commander
                       </button>
                       <button className="gold-btn" onClick={() => onAddToCart(item)} style={styles.btn}>

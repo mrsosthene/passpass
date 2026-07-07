@@ -31,7 +31,7 @@ export default function FeaturedDishes({ onAddToCart, onOrderClick }: FeaturedDi
         >
           <div
             className="featured-mobile-image"
-            style={{ backgroundImage: "url('/chicken-pass-4.png')" }}
+            style={{ backgroundImage: "url('/images/fast-food/chicken-pass-4.png')" }}
           />
           <div className="card-content-right featured-content">
             <span style={styles.itemCategory}>Fast Food</span>
@@ -59,7 +59,7 @@ export default function FeaturedDishes({ onAddToCart, onOrderClick }: FeaturedDi
             </div>
 
             <div className="featured-actions" style={styles.btnGroup}>
-              <button className="gold-btn gold-btn-solid navy-btn-solid" onClick={onOrderClick}>
+              <button className="gold-btn gold-btn-solid navy-btn-solid" onClick={() => onAddToCart(chickenPassItem)}>
                 Commander
               </button>
               <button className="gold-btn navy-btn-outline" onClick={() => onAddToCart(chickenPassItem)}>
@@ -79,7 +79,7 @@ export default function FeaturedDishes({ onAddToCart, onOrderClick }: FeaturedDi
         >
           <div
             className="featured-mobile-image"
-            style={{ backgroundImage: "url('/yassa-poulet.png')" }}
+            style={{ backgroundImage: "url('/images/plats-senegalais/yassa-poulet.png')" }}
           />
           <div className="card-content-left featured-content">
             <span style={styles.itemCategory}>Plat Sénégalais</span>
@@ -107,7 +107,7 @@ export default function FeaturedDishes({ onAddToCart, onOrderClick }: FeaturedDi
             </div>
 
             <div className="featured-actions" style={styles.btnGroup}>
-              <button className="gold-btn gold-btn-solid navy-btn-solid" onClick={onOrderClick}>
+              <button className="gold-btn gold-btn-solid navy-btn-solid" onClick={() => onAddToCart(yassaPouletItem)}>
                 Commander
               </button>
               <button className="gold-btn navy-btn-outline" onClick={() => onAddToCart(yassaPouletItem)}>
@@ -129,7 +129,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   cardContainer: {
     minHeight: "440px",
-    borderRadius: "0px",
+    borderRadius: "24px",
     overflow: "hidden",
   },
   itemCategory: {

@@ -24,7 +24,7 @@ export default function WelcomePage() {
 
   if (!mounted) {
     return (
-      <div style={{ backgroundColor: "#354e26", minHeight: "100vh" }} />
+      <div style={{ backgroundColor: "#5ec4e2", minHeight: "100vh" }} />
     );
   }
 

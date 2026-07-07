@@ -11,50 +11,137 @@ interface OrderModalProps {
 }
 
 export default function OrderModal({ isOpen, cartItems, onClose, onClearCart }: OrderModalProps) {
-  const [orderType, setOrderType] = useState<"delivery" | "dine_in">("delivery");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     address: "",
-    tableNumber: "",
-    notes: "",
   });
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const totalAmount = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const totalQuantity = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+  if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
+    if (!formData.name || !formData.phone || !formData.address) return;
 
-    // Simulate order submission
+    // 1. Build WhatsApp Text Message
+    let message = `*Bonjour Pass-Pass, je souhaite passer une commande :*\n\n`;
+    message += `👤 *Client :* ${formData.name}\n`;
+    message += `📞 *Téléphone :* ${formData.phone}\n`;
+    message += `📍 *Adresse de Livraison :* ${formData.address}\n\n`;
+    
+    message += `*🛒 Articles commandés :*\n`;
+    cartItems.forEach((item) => {
+      message += `• *${item.quantity}x ${item.name}* (${item.price.toLocaleString("fr-FR")} F/u)\n`;
+      if (item.customDetails) {
+        message += `   _Options : ${item.customDetails.replace(/ \| /g, " - ")}_\n`;
+      }
+    });
+
+    message += `\n-----------------------------\n`;
+    message += `💰 *TOTAL À PAYER :* ${subtotal.toLocaleString("fr-FR")} F CFA\n`;
+    message += `_(Frais de livraison à définir selon le secteur)_\n`;
+
+    // 2. Redirect to WhatsApp API (default WhatsApp number is +221 77 264 21 63)
+    const whatsappNumber = "221772642163"; // Pass-Pass WhatsApp phone number
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    
+    window.open(whatsappUrl, "_blank");
+
+    // 3. Show local success screen
     setIsSuccess(true);
   };
 
   const handleFinish = () => {
     setIsSuccess(false);
-    setFormData({ name: "", phone: "", address: "", tableNumber: "", notes: "" });
+    setFormData({
+      name: "",
+      phone: "",
+      address: "",
+    });
     onClearCart();
     onClose();
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div style={styles.overlay} onClick={onClose}>
-      <div className="glass-card" style={styles.modal} onClick={(e) => e.stopPropagation()}>
+    <div style={styles.overlay} className="order-modal-overlay" onClick={onClose}>
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes orderFadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes orderScaleIn {
+          from { transform: scale(0.95); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
+        }
         
+        .order-modal-overlay {
+          animation: orderFadeIn 0.22s ease-out forwards;
+        }
+        .order-modal-card {
+          animation: orderScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          background: #0c0c0e;
+          border-radius: 24px;
+          border: 1px solid var(--gold-border);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+          position: relative;
+          overflow: hidden;
+          width: 90%;
+          max-width: 540px;
+          max-height: 90vh;
+          display: flex;
+          flex-direction: column;
+          padding: 32px 28px;
+        }
+        
+        .order-input {
+          width: 100%;
+          background: rgba(255, 255, 255, 0.02);
+          border: 1px solid var(--gold-border);
+          border-radius: 12px;
+          padding: 14px 18px;
+          color: #fff;
+          font-size: 0.9rem;
+          font-family: var(--font-sans);
+          outline: none;
+          transition: all 0.2s ease;
+        }
+        
+        .order-input:focus {
+          border-color: var(--gold-bright);
+          background: rgba(255, 255, 255, 0.04);
+          box-shadow: 0 0 10px rgba(94, 196, 226, 0.15);
+        }
+        
+        .order-textarea {
+          min-height: 100px;
+          resize: vertical;
+        }
+        
+        @media (max-width: 576px) {
+          .order-modal-card {
+            padding: 24px 20px !important;
+            max-height: 94vh !important;
+            width: 95% !important;
+          }
+        }
+      ` }} />
+
+      <div className="order-modal-card" onClick={(e) => e.stopPropagation()}>
         {/* Close Button */}
         {!isSuccess && (
           <button style={styles.closeBtn} onClick={onClose} aria-label="Fermer la fenêtre">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -64,17 +151,17 @@ export default function OrderModal({ isOpen, cartItems, onClose, onClearCart }: 
           </button>
         )}
 
-        {/* Success View */}
         {isSuccess ? (
+          /* Success View */
           <div style={styles.successContainer}>
             <div style={styles.successIconWrapper}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="48"
-                height="48"
+                width="36"
+                height="36"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="var(--gold)"
+                stroke="var(--gold-bright)"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -83,159 +170,87 @@ export default function OrderModal({ isOpen, cartItems, onClose, onClearCart }: 
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
             </div>
-            <h3 style={styles.successTitle}>Commande Reçue !</h3>
+            <h3 style={styles.successTitle} className="font-display">Commande envoyée !</h3>
             <p style={styles.successText}>
-              Merci <strong>{formData.name}</strong>. Votre commande a été enregistrée avec succès.
+              Merci <strong>{formData.name}</strong>. Votre message de commande a été préparé pour WhatsApp.
             </p>
+            
             <div style={styles.summaryBox}>
               <div style={styles.summaryRow}>
-                <span>Type de service :</span>
-                <strong>{orderType === "delivery" ? "Livraison" : "Sur Place"}</strong>
+                <span>Client :</span>
+                <strong>{formData.name}</strong>
               </div>
-              {orderType === "delivery" && formData.address && (
-                <div style={styles.summaryRow}>
-                  <span>Adresse :</span>
-                  <strong>{formData.address}</strong>
-                </div>
-              )}
-              {orderType === "dine_in" && formData.tableNumber && (
-                <div style={styles.summaryRow}>
-                  <span>Numéro de table :</span>
-                  <strong>{formData.tableNumber}</strong>
-                </div>
-              )}
               <div style={styles.summaryRow}>
                 <span>Téléphone :</span>
                 <strong>{formData.phone}</strong>
               </div>
               <div style={styles.summaryRow}>
-                <span>Montant total :</span>
-                <span style={styles.totalColor}>{totalAmount.toLocaleString("fr-FR")} F CFA</span>
+                <span>Adresse :</span>
+                <strong style={{ textAlign: "right", maxWidth: "70%" }}>{formData.address}</strong>
+              </div>
+              <div style={{ ...styles.summaryRow, borderTop: "1px dashed rgba(255,255,255,0.1)", paddingTop: "10px", marginTop: "4px" }}>
+                <span>Articles ({totalQuantity}) :</span>
+                <span style={styles.totalColor}>{subtotal.toLocaleString("fr-FR")} FCFA</span>
               </div>
             </div>
+            
             <p style={styles.successSubtext}>
-              Notre équipe vous appellera dans un délai de 10 à 15 minutes pour confirmer la livraison ou la préparation de votre table.
+              Si WhatsApp ne s'est pas ouvert automatiquement, veuillez finaliser l'envoi du message préparé. Notre équipe confirmera votre commande sous peu.
             </p>
-            <button className="gold-btn gold-btn-solid" style={styles.successBtn} onClick={handleFinish}>
+            <button style={styles.successBtn} onClick={handleFinish}>
               Retour à l'accueil
             </button>
           </div>
         ) : (
-          /* Form View */
+          /* Form View (matching screenshot 3) */
           <form onSubmit={handleSubmit} style={styles.form}>
-            <h3 style={styles.modalTitle}>Confirmer Votre Commande</h3>
-            <p style={styles.modalSub}>
-              Total à régler : <span style={styles.goldText}>{totalAmount.toLocaleString("fr-FR")} F CFA</span>
-            </p>
-
-            {/* Toggle Service Type */}
-            <div style={styles.toggleContainer}>
-              <button
-                type="button"
-                style={{
-                  ...styles.toggleBtn,
-                  ...(orderType === "delivery" ? styles.toggleBtnActive : {}),
-                }}
-                onClick={() => setOrderType("delivery")}
-              >
-                Livraison à domicile
-              </button>
-              <button
-                type="button"
-                style={{
-                  ...styles.toggleBtn,
-                  ...(orderType === "dine_in" ? styles.toggleBtnActive : {}),
-                }}
-                onClick={() => setOrderType("dine_in")}
-              >
-                Manger sur place (Table)
-              </button>
+            <div style={styles.header}>
+              <span style={styles.preTitle}>Finaliser la commande</span>
+              <h3 style={styles.title} className="font-display">Informations de livraison</h3>
             </div>
 
-            {/* Form Fields */}
             <div style={styles.formGroup}>
               <label style={styles.label}>Nom complet</label>
               <input
                 type="text"
                 required
-                placeholder="Ex. Amadou Diop"
+                className="order-input"
+                placeholder="Votre nom complet"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                style={styles.input}
               />
             </div>
 
             <div style={styles.formGroup}>
-              <label style={styles.label}>Numéro de téléphone</label>
+              <label style={styles.label}>Numéro</label>
               <input
                 type="tel"
                 required
-                placeholder="Ex. +221 77 000 00 00"
+                className="order-input"
+                placeholder="Votre numéro de téléphone"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                style={styles.input}
               />
             </div>
-
-            {orderType === "delivery" ? (
-              <div style={styles.formGroup}>
-                <label style={styles.label}>Adresse de livraison</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Ex. Mermoz, Rue 10, Dakar"
-                  value={formData.address}
-                  onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  style={styles.input}
-                />
-              </div>
-            ) : (
-              <div style={styles.formGroup}>
-                <label style={styles.label}>Numéro de table (si déjà assis)</label>
-                <input
-                  type="text"
-                  placeholder="Ex. Table 5 (Optionnel)"
-                  value={formData.tableNumber}
-                  onChange={(e) => setFormData({ ...formData, tableNumber: e.target.value })}
-                  style={styles.input}
-                />
-              </div>
-            )}
 
             <div style={styles.formGroup}>
-              <label style={styles.label}>Notes spéciales / Instructions</label>
+              <label style={styles.label}>Adresse de livraison</label>
               <textarea
-                placeholder="Ex. Sauce très épicée, sans oignons, heure de livraison souhaitée..."
-                value={formData.notes}
-                onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                style={{ ...styles.input, ...styles.textarea }}
+                required
+                className="order-input order-textarea"
+                placeholder="Votre adresse de livraison"
+                value={formData.address}
+                onChange={(e) => setFormData({ ...formData, address: e.target.value })}
               />
             </div>
 
-            {/* Cart Summary List in modal */}
-            {cartItems.length > 0 && (
-              <div style={styles.miniSummary}>
-                <h4 style={styles.miniTitle}>Résumé des articles ({cartItems.length})</h4>
-                <div style={styles.miniList}>
-                  {cartItems.map((item, idx) => (
-                    <div key={idx} style={styles.miniItem}>
-                      <span style={styles.miniItemName}>
-                        {item.quantity}x {item.name}
-                        {item.customDetails && <span style={styles.miniItemDetails}> ({item.customDetails})</span>}
-                      </span>
-                      <span>{(item.price * item.quantity).toLocaleString("fr-FR")} F</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <button type="submit" className="gold-btn gold-btn-solid" style={styles.submitBtn}>
-              Finaliser et Envoyer (Payement à la réception)
-            </button>
+            <div style={styles.submitBtnWrapper}>
+              <button type="submit" style={styles.submitBtn}>
+                Confirmer la commande
+              </button>
+            </div>
           </form>
         )}
-
       </div>
     </div>
   );
@@ -248,30 +263,19 @@ const styles: Record<string, React.CSSProperties> = {
     bottom: 0,
     left: 0,
     right: 0,
-    background: "rgba(0, 0, 0, 0.75)",
-    backdropFilter: "blur(6px)",
-    WebkitBackdropFilter: "blur(6px)",
-    zIndex: 200,
+    background: "rgba(0, 0, 0, 0.82)",
+    backdropFilter: "blur(8px)",
+    WebkitBackdropFilter: "blur(8px)",
+    zIndex: 250,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     padding: "20px",
-    animation: "fadeIn 0.2s ease-out",
-  },
-  modal: {
-    width: "100%",
-    maxWidth: "520px",
-    background: "#0c0c0e",
-    borderRadius: "16px",
-    position: "relative",
-    maxHeight: "90vh",
-    overflowY: "auto",
-    padding: "36px",
   },
   closeBtn: {
     position: "absolute",
-    top: "24px",
-    right: "24px",
+    top: "20px",
+    right: "20px",
     background: "transparent",
     border: "none",
     color: "var(--text-muted)",
@@ -282,52 +286,30 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: "center",
     transition: "color 0.2s ease",
   },
+  header: {
+    marginBottom: "24px",
+  },
+  preTitle: {
+    fontFamily: "var(--font-sans)",
+    fontSize: "0.75rem",
+    textTransform: "uppercase",
+    letterSpacing: "0.15em",
+    color: "var(--text-muted)",
+    display: "block",
+    marginBottom: "4px",
+    fontWeight: "500",
+  },
+  title: {
+    fontSize: "2.1rem",
+    color: "#fff",
+    margin: 0,
+    textTransform: "uppercase",
+    lineHeight: "1.1",
+  },
   form: {
     display: "flex",
     flexDirection: "column",
-  },
-  modalTitle: {
-    fontSize: "1.8rem",
-    color: "#fff",
-    marginBottom: "6px",
-  },
-  modalSub: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "1rem",
-    color: "var(--text-muted)",
-    marginBottom: "24px",
-  },
-  goldText: {
-    color: "var(--gold)",
-    fontWeight: "700",
-  },
-  toggleContainer: {
-    display: "grid",
-    gridTemplateColumns: "1fr 1fr",
-    gap: "10px",
-    marginBottom: "24px",
-    background: "rgba(255, 255, 255, 0.02)",
-    padding: "4px",
-    borderRadius: "8px",
-    border: "1px solid rgba(255, 255, 255, 0.05)",
-  },
-  toggleBtn: {
-    background: "transparent",
-    border: "none",
-    color: "var(--text-muted)",
-    padding: "10px 12px",
-    borderRadius: "6px",
-    cursor: "pointer",
-    fontSize: "0.85rem",
-    fontFamily: "var(--font-sans)",
-    fontWeight: "500",
-    transition: "all 0.2s ease",
-  },
-  toggleBtnActive: {
-    background: "var(--gold-alpha)",
-    color: "var(--gold)",
-    fontWeight: "600",
-    border: "1px solid var(--gold-border)",
+    width: "100%",
   },
   formGroup: {
     display: "flex",
@@ -337,124 +319,107 @@ const styles: Record<string, React.CSSProperties> = {
   },
   label: {
     fontFamily: "var(--font-sans)",
-    fontSize: "0.8rem",
-    color: "var(--gold)",
+    fontSize: "0.72rem",
+    color: "var(--gold-bright)",
     textTransform: "uppercase",
-    letterSpacing: "0.05em",
+    letterSpacing: "0.08em",
+    fontWeight: "700",
   },
-  input: {
-    background: "rgba(255, 255, 255, 0.03)",
-    border: "1px solid var(--gold-border)",
-    borderRadius: "8px",
-    padding: "12px 16px",
-    color: "#fff",
-    fontSize: "0.95rem",
-    fontFamily: "var(--font-sans)",
-    outline: "none",
-    transition: "border-color 0.2s ease",
-  },
-  textarea: {
-    minHeight: "80px",
-    resize: "vertical",
-  },
-  miniSummary: {
-    background: "rgba(255, 255, 255, 0.01)",
-    border: "1px solid rgba(255, 255, 255, 0.04)",
-    borderRadius: "8px",
-    padding: "16px",
-    marginBottom: "24px",
-  },
-  miniTitle: {
-    fontSize: "0.95rem",
-    color: "var(--gold)",
-    marginBottom: "12px",
-  },
-  miniList: {
+  submitBtnWrapper: {
     display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-  },
-  miniItem: {
-    display: "flex",
-    justifyContent: "space-between",
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.85rem",
-    color: "var(--text-muted)",
-  },
-  miniItemName: {
-    color: "#fff",
-  },
-  miniItemDetails: {
-    color: "var(--gold)",
-    fontStyle: "italic",
-    fontSize: "0.8rem",
+    justifyContent: "center",
+    marginTop: "8px",
   },
   submitBtn: {
-    width: "100%",
-    padding: "12px 24px",
+    background: "var(--gold-bright)",
+    color: "#0a0a0b",
+    border: "none",
+    borderRadius: "30px",
+    padding: "14px 44px",
+    fontSize: "0.92rem",
+    fontWeight: "bold",
+    cursor: "pointer",
+    textTransform: "uppercase",
+    letterSpacing: "0.05em",
+    transition: "all 0.2s",
+    boxShadow: "0 4px 15px rgba(94, 196, 226, 0.2)",
+    textAlign: "center",
   },
   successContainer: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     textAlign: "center",
+    padding: "10px 0",
   },
   successIconWrapper: {
-    width: "80px",
-    height: "80px",
+    width: "60px",
+    height: "60px",
     borderRadius: "50%",
-    background: "rgba(197, 168, 128, 0.08)",
+    background: "var(--gold-alpha)",
+    border: "1px solid var(--gold-border)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: "24px",
-    border: "1px solid var(--gold-border)",
+    marginBottom: "16px",
   },
   successTitle: {
-    fontSize: "2rem",
+    fontSize: "1.8rem",
     color: "#fff",
-    marginBottom: "12px",
+    marginBottom: "8px",
+    textTransform: "uppercase",
   },
   successText: {
     fontFamily: "var(--font-sans)",
-    fontSize: "1.05rem",
+    fontSize: "0.92rem",
     color: "var(--text-muted)",
-    marginBottom: "24px",
+    marginBottom: "20px",
+    lineHeight: "1.4",
   },
   summaryBox: {
-    background: "rgba(255, 255, 255, 0.02)",
-    border: "1px solid rgba(197, 168, 128, 0.15)",
-    borderRadius: "8px",
+    background: "rgba(255, 255, 255, 0.01)",
+    border: "1px solid var(--gold-border)",
+    borderRadius: "12px",
     padding: "18px",
     width: "100%",
     display: "flex",
     flexDirection: "column",
-    gap: "10px",
-    marginBottom: "24px",
+    gap: "8px",
+    marginBottom: "20px",
     textAlign: "left",
   },
   summaryRow: {
     display: "flex",
     justifyContent: "space-between",
     fontFamily: "var(--font-sans)",
-    fontSize: "0.9rem",
+    fontSize: "0.85rem",
     color: "var(--text-muted)",
   },
   totalColor: {
-    color: "var(--gold)",
-    fontWeight: "700",
+    color: "var(--gold-bright)",
+    fontWeight: "bold",
     fontFamily: "var(--font-serif)",
-    fontSize: "1.05rem",
+    fontSize: "0.95rem",
   },
   successSubtext: {
     fontFamily: "var(--font-sans)",
-    fontSize: "0.85rem",
+    fontSize: "0.78rem",
     color: "var(--text-muted)",
-    marginBottom: "32px",
-    lineHeight: "1.5",
+    marginBottom: "24px",
+    lineHeight: "1.4",
   },
   successBtn: {
+    background: "var(--gold-bright)",
+    color: "#0a0a0b",
+    border: "none",
+    borderRadius: "30px",
+    padding: "12px 32px",
+    fontSize: "0.88rem",
+    fontWeight: "bold",
+    cursor: "pointer",
+    textTransform: "uppercase",
+    letterSpacing: "0.05em",
+    transition: "all 0.2s",
     width: "100%",
-    padding: "12px 24px",
   },
 };

@@ -5,6 +5,7 @@ export interface MenuItem {
   description?: string;
   details?: string[]; // for brunches or items with complex compositions
   pieces?: number; // for chicken items
+  image?: string;
 }
 
 export interface MenuCategory {
@@ -254,3 +255,147 @@ export const menuData: MenuCategory[] = [
     ]
   }
 ];
+
+// Map specific menu item IDs to high-quality images
+export const itemImageMap: Record<string, string> = {
+  // Plats Sénégalais
+  "tiebou-diene": "/images/plats-senegalais/tiebou-dienesf1.png",
+  "yassa-poulet": "/images/plats-senegalais/yassa-pouletsf1.png",
+  "yassa-poisson": "/images/plats-senegalais/yassa-poisson1.png",
+  "c-bon": "/images/plats-senegalais/c-bon1.png",
+  "dakhine": "/images/plats-senegalais/dakhine1.png",
+  "mborokhe": "/images/plats-senegalais/mborokhe1.png",
+  "soupe-kandia": "/images/plats-senegalais/soupe-kandia1.png",
+  "paella": "/images/plats-senegalais/paella-senegalaise1.png",
+  // Fast Food
+  "chicken-pass-4": "/images/fast-food/chicken-pass.png",
+  "big-pass-pass": "/images/fast-food/big-pass-pass1.png",
+  "prestige-big-pass": "/images/fast-food/prestige-big-pass1.png",
+  "chicken-burger-double": "/images/fast-food/chicken-burger-double1.png",
+  "big-chawarma": "/images/fast-food/big-chawarma1.png",
+  "cuisse-poulet": "/images/fast-food/cuisse-poulet1.png",
+  "aile-poulet": "/images/fast-food/aile-poulet2.png",
+  "dos-poulet": "/images/fast-food/dos-poulet1.png",
+  // Salades
+  "salade-cesar": "/images/salades/salade-cesar1.png",
+  "salade-nicoise": "/images/salades/salade_nicoise.png",
+  "salade-composee": "/images/salades/salade-composee1.png",
+  "salade-vegetarienne": "/images/salades/salade-vegetarienne1.png",
+  "salade-vegetale": "/images/salades/salade-vegetarienne1.png",
+  "salade-mixe": "/images/salades/salade_mixte.png",
+  "salade-exotique-crevette": "/images/salades/salade_exotique_crevette.png",
+  "salade-cocktail-mer": "/images/salades/salade_cocktail_fruits_mer.png",
+  "salade-pecheurs": "/images/salades/salade_pecheur.png",
+  // Pizzas
+  "pizza-reine": "/images/pizzas/pizza-reine1.png",
+  "pizza-fruits-de-mer": "/images/pizzas/pizza-fruits-de-mer1.png",
+  "pizza-exotique-poulet": "/images/pizzas/pizza-exotique-poulet1.png",
+  "pizza-margherita": "/images/pizzas/pizza-margherita1.png",
+  "pizza-orientale": "/images/pizzas/pizza-orientale1.png",
+  // Brunch
+  "brunch-solo": "/images/brunch/brunch-solo.jpg",
+  "brunch-duo": "/images/brunch/brunch-duo.jpg",
+  "brunch-trio": "/images/brunch/brunch-trio.jpg",
+  // Boissons
+  "citron-presse": "/images/boissons/jus-cocktails/citron-presse.png",
+  "jus-orange": "/images/boissons/jus-cocktails/orange-presse.png",
+  "jus-pamplemousse": "/images/boissons/jus-cocktails/pamplemousse-presse.png",
+  "diablo-menthe": "/images/boissons/jus-cocktails/menth.png",
+  "mojito-classique": "/images/boissons/jus-cocktails/mojitho-classique.png",
+  "mojito-passion": "/images/boissons/jus-cocktails/229fe8f010f6d84d254ed479a7322e24-removebg-preview.png",
+  "mojito-pasteque": "/images/boissons/jus-cocktails/mojito-pastheque.png",
+  "mojito-kiwi": "/images/boissons/jus-cocktails/mojito-kiwi.png",
+  "diablo-fraise": "/images/boissons/jus-cocktails/diablo-fraise.png",
+  "diablo-mangue": "/images/boissons/jus-cocktails/diablo-mangue.png",
+  "orange-ananas": "/images/boissons/jus-cocktails/orange-annana.png",
+  "cocktail-ananas": "/images/boissons/jus-cocktails/cocktail-annana.png",
+  "pasteque-citron": "/images/boissons/jus-cocktails/e585d4211bb043d1f753956d872c89bd-removebg-preview.png",
+  "orange-clem-ananas": "/images/boissons/jus-cocktails/clementine-annana.png",
+  "menthe-au-lait": "/images/boissons/jus-cocktails/menth-lait.png",
+  "passion-orange": "/images/boissons/jus-cocktails/passion-orange.png",
+  "madd-passion": "/images/boissons/jus-cocktails/madd.png",
+  // Milk-Shakes
+  "shake-choc-cafe": "/images/boissons/mil-shakes/chocolat-cafe.png",
+  "shake-choc-banane": "/images/boissons/mil-shakes/chocolat-banane.png",
+  "shake-corossol-banane": "/images/boissons/mil-shakes/lait-banane.png",
+  "shake-vanille-banane": "/images/boissons/mil-shakes/vanille-banane.png",
+  "shake-fraise": "/images/boissons/mil-shakes/fraise-lait.png",
+  "shake-vanille-cookie": "/images/boissons/mil-shakes/vanille-cookies-lait.png",
+  "shake-oreo-choc-banane": "/images/boissons/mil-shakes/oreo-chocolat-lait.png",
+  "shake-exotique-coco": "/images/boissons/mil-shakes/exotique.png",
+  // Smoothies
+  "smoothie-coco": "/images/boissons/smoothies/noix-coco.png",
+  "smoothie-fraise-mangue-banane": "/images/boissons/smoothies/fraise-mangue-banane.png",
+  "smoothie-ananas-mangue-papaye": "/images/boissons/smoothies/anana-mangue-papaye.png",
+  "smoothie-mangue-banane-orange-ananas": "/images/boissons/smoothies/mangue-banane-orange-ananas.png",
+  "smoothie-mangue-melon": "/images/boissons/smoothies/mangue-melon.png",
+  "smoothie-bouye-corossol": "/images/boissons/smoothies/bouye.png",
+  "smoothie-mangue-corossol": "/images/boissons/smoothies/mangue-carossol.png",
+  "smoothie-ananas-banane": "/images/boissons/smoothies/anana-banane.png",
+  "smoothie-melon-orange": "/images/boissons/smoothies/melon-orange.png",
+  "smoothie-melon-passion": "/images/boissons/smoothies/melon-passion.png",
+  "smoothie-coco-raisin-banane": "/images/boissons/smoothies/lait-coco-raisin.png",
+  "smoothie-banane-pommes": "/images/boissons/smoothies/banane-pomme.png",
+  "smoothie-kiwi-orange": "/images/boissons/smoothies/kiwi-orange.png",
+  "smoothie-fraise-kiwi": "/images/boissons/smoothies/kiwi-fraise.png",
+  // Detox
+  "detox-carotte-citron-gingembre": "/images/boissons/detox/carottes-citron-gingembre.png",
+  "detox-jus-carottes": "/images/boissons/detox/jus-carotte.png",
+  "detox-moringa-gingembre-citron": "/images/boissons/detox/moringa-gingembre-citron.png",
+  "detox-concombre-epinard-menthe": "/images/boissons/detox/comcombre-epinard-menth.png",
+  "detox-jus-concombre": "/images/boissons/detox/jus-concombre.png",
+  "detox-tomate-citron": "/images/boissons/detox/tomate-citron.png",
+  "detox-passion-orange-citron": "/images/boissons/detox/passion-orange-citron.png",
+  "detox-amande-miel-datte": "/images/boissons/detox/amamde-miel-datte-lait.png",
+  "detox-souchet-datte": "/images/boissons/detox/souchet-lait-datte.png",
+  // Jus Locaux
+  "bissap-rouge": "/images/boissons/jus-locaux/bisap-rouge.png",
+  "bissap-blanc-ananas": "/images/boissons/jus-locaux/bissap-blanc.png",
+  "bouye": "/images/boissons/jus-locaux/bouye.png",
+  "ditakh": "/images/boissons/jus-locaux/ditakh.png",
+  "madd-jus": "/images/boissons/jus-locaux/madd.png",
+  "sirop-classique": "/images/boissons/jus-locaux/sirop.png",
+  "sirop-gingembre-citron": "/images/boissons/jus-locaux/sirop-gngembre-citron.png",
+  "sirop-fraise-lait": "/images/boissons/jus-locaux/sirop-fraise-lait.png",
+  "sirop-menthe-lait": "/images/boissons/jus-locaux/sirop-menth-lait.png",
+  "sirop-passion-lait": "/images/boissons/jus-locaux/sirop-passion-lait.png",
+  "sirop-framboise-lait": "/images/boissons/jus-locaux/sirop-framboise.png",
+  "sirop-grenadine-lait": "/images/boissons/jus-locaux/sirop-grenadine-lait.png",
+  "sirop-orange-ananas": "/images/boissons/jus-locaux/sirop-orange-anana.png",
+  "expresso-glace": "/images/boissons/jus-locaux/expesso-glace.png",
+  "expresso-tonic": "/images/boissons/jus-locaux/expresso-tonic.png",
+  "expresso-coca": "/images/boissons/jus-locaux/expresso-coca.png",
+  "expresso-lait-glace": "/images/boissons/jus-locaux/expresso-lait-glace.png",
+  "expresso-caramel": "/images/boissons/jus-locaux/expresso-caramel.png",
+  "expresso-pistache": "/images/boissons/jus-locaux/expresso-pistache.png",
+  "expresso-menthe": "/images/boissons/jus-locaux/expresso-menth.png",
+  "expresso-agrume": "/images/boissons/jus-locaux/expresso-agrume.png",
+  // Chauds
+  "cafe-court": "/images/boissons/chauds/cafe-expresso-court.png",
+  "cafe-long": "/images/boissons/chauds/cafe-expresso-long.png",
+  "cafe-lait": "/images/boissons/chauds/cafe-expresso-lait.png",
+  "the-vert": "/images/boissons/chauds/the-vert.png",
+  "chocolat-chaud": "/images/boissons/chauds/chocolat-chaud.png",
+  "ataya": "/images/boissons/chauds/ataya.png",
+};
+
+// Helper to resolve image URL for any menu item
+export const getItemImage = (itemId: string): string => {
+  if (itemImageMap[itemId]) {
+    return itemImageMap[itemId];
+  }
+
+  // Fallbacks based on category/ID prefixes
+  if (itemId.includes("pizza")) return "/images/pizzas/pizza-reine.png";
+  if (itemId.includes("burger") || itemId.includes("chawarma") || itemId.includes("chicken") || itemId.includes("poulet")) return "/images/fast-food/chicken-pass-4.png";
+  if (itemId.includes("salade")) return "/images/salades/salade-cesar1.png";
+  if (itemId.includes("brunch")) return "/images/brunch/brunch-solo.jpg";
+
+  if (itemId.includes("mojito") || itemId.includes("cocktail") || itemId.includes("jus") || itemId.includes("orange") || itemId.includes("citron")) return "/images/boissons/jus-cocktails/mojitho-classique.png";
+  if (itemId.includes("shake")) return "/images/boissons/mil-shakes/lait-banane.png";
+  if (itemId.includes("smoothie")) return "/images/boissons/smoothies/fraise-mangue-banane.png";
+  if (itemId.includes("detox")) return "/images/boissons/detox/jus-concombre.png";
+  if (itemId.includes("ataya") || itemId.includes("cafe") || itemId.includes("the")) return "/images/boissons/chauds/ataya.png";
+
+  return "/images/plats-senegalais/yassa-poulet.png"; // general fallback
+};

@@ -9,595 +9,665 @@ interface FullMenuProps {
   onOrderClick: () => void;
 }
 
-// Map specific menu item IDs to high-quality localized images
+// Map specific menu item IDs to high-quality images
 const itemImageMap: Record<string, string> = {
   // Plats Sénégalais
-  "tiebou-diene": "/tiebou-diene.png",
-  "yassa-poulet": "/yassa-poulet.png",
-  "yassa-poisson": "/yassa-poisson.png",
-  "c-bon": "/c-bon.png",
-  "dakhine": "/dakhine.png",
-  "mborokhe": "/mborokhe.png",
-  "soupe-kandia": "/soupe-kandia.png",
-  "paella": "/paella-senegalaise.png",
+  "tiebou-diene": "/images/plats-senegalais/tiebou-dienesf1.png",
+  "yassa-poulet": "/images/plats-senegalais/yassa-pouletsf1.png",
+  "yassa-poisson": "/images/plats-senegalais/yassa-poisson1.png",
+  "c-bon": "/images/plats-senegalais/c-bon1.png",
+  "dakhine": "/images/plats-senegalais/dakhine1.png",
+  "mborokhe": "/images/plats-senegalais/mborokhe1.png",
+  "soupe-kandia": "/images/plats-senegalais/soupe-kandia1.png",
+  "paella": "/images/plats-senegalais/paella-senegalaise1.png",
   // Fast Food
-  "chicken-pass-4": "/chicken-pass-4.png",
-  "big-pass-pass": "/big-pass-pass.png",
-  "prestige-big-pass": "/prestige-big-pass.png",
-  "chicken-burger-double": "/chicken-burger-double.png",
-  "big-chawarma": "/big-chawarma.png",
-  "cuisse-poulet": "/cuisse-poulet.png",
-  "aile-poulet": "/aile-poulet.png",
-  "dos-poulet": "/dos-poulet.png",
+  "chicken-pass-4": "/images/fast-food/chicken-pass.png",
+  "big-pass-pass": "/images/fast-food/big-pass-pass1.png",
+  "prestige-big-pass": "/images/fast-food/prestige-big-pass1.png",
+  "chicken-burger-double": "/images/fast-food/chicken-burger-double1.png",
+  "big-chawarma": "/images/fast-food/big-chawarma1.png",
+  "cuisse-poulet": "/images/fast-food/cuisse-poulet1.png",
+  "aile-poulet": "/images/fast-food/aile-poulet2.png",
+  "dos-poulet": "/images/fast-food/dos-poulet1.png",
   // Salades
-  "salade-cesar": "/salade-cesar.png",
-  "salade-nicoise": "/salade-nicoise.png",
-  "salade-composee": "/salade-composee.png",
-  "salade-vegetarienne": "/salade-vegetarienne.png",
-  "salade-vegetale": "/salade-vegetarienne.png",
-  "salade-mixe": "/salade-composee.png",
-  "salade-exotique-crevette": "/salade-nicoise.png",
-  "salade-cocktail-mer": "/salade-nicoise.png",
-  "salade-pecheurs": "/salade-cesar.png",
+  "salade-cesar": "/images/salades/salade-cesar1.png",
+  "salade-nicoise": "/images/salades/salade_nicoise.png",
+  "salade-composee": "/images/salades/salade-composee1.png",
+  "salade-vegetarienne": "/images/salades/salade-vegetarienne1.png",
+  "salade-vegetale": "/images/salades/salade-vegetarienne1.png",
+  "salade-mixe": "/images/salades/salade_mixte.png",
+  "salade-exotique-crevette": "/images/salades/salade_exotique_crevette.png",
+  "salade-cocktail-mer": "/images/salades/salade_cocktail_fruits_mer.png",
+  "salade-pecheurs": "/images/salades/salade_pecheur.png",
   // Pizzas
-  "pizza-reine": "/pizza-reine.png",
-  "pizza-fruits-de-mer": "/pizza-fruits-de-mer.png",
-  "pizza-exotique-poulet": "/pizza-exotique-poulet.png",
-  "pizza-margherita": "/pizza-margherita.png",
-  "pizza-orientale": "/pizza-orientale.png",
-  // Boissons (Explicit Overrides)
-  "mojito-classique": "/cocktail-mojito.png",
-  "ataya": "/ataya-tea.png",
+  "pizza-reine": "/images/pizzas/pizza-reine1.png",
+  "pizza-fruits-de-mer": "/images/pizzas/pizza-fruits-de-mer1.png",
+  "pizza-exotique-poulet": "/images/pizzas/pizza-exotique-poulet1.png",
+  "pizza-margherita": "/images/pizzas/pizza-margherita1.png",
+  "pizza-orientale": "/images/pizzas/pizza-orientale1.png",
+  // Brunch
+  "brunch-solo": "/images/brunch/brunch-solo.jpg",
+  "brunch-duo": "/images/brunch/brunch-duo.jpg",
+  "brunch-trio": "/images/brunch/brunch-trio.jpg",
+  // Boissons
+  "citron-presse": "/images/boissons/jus-cocktails/citron-presse.png",
+  "jus-orange": "/images/boissons/jus-cocktails/orange-presse.png",
+  "jus-pamplemousse": "/images/boissons/jus-cocktails/pamplemousse-presse.png",
+  "diablo-menthe": "/images/boissons/jus-cocktails/menth.png",
+  "mojito-classique": "/images/boissons/jus-cocktails/mojitho-classique.png",
+  "mojito-passion": "/images/boissons/jus-cocktails/229fe8f010f6d84d254ed479a7322e24-removebg-preview.png",
+  "mojito-pasteque": "/images/boissons/jus-cocktails/mojito-pastheque.png",
+  "mojito-kiwi": "/images/boissons/jus-cocktails/mojito-kiwi.png",
+  "diablo-fraise": "/images/boissons/jus-cocktails/diablo-fraise.png",
+  "diablo-mangue": "/images/boissons/jus-cocktails/diablo-mangue.png",
+  "orange-ananas": "/images/boissons/jus-cocktails/orange-annana.png",
+  "cocktail-ananas": "/images/boissons/jus-cocktails/cocktail-annana.png",
+  "pasteque-citron": "/images/boissons/jus-cocktails/e585d4211bb043d1f753956d872c89bd-removebg-preview.png",
+  "orange-clem-ananas": "/images/boissons/jus-cocktails/clementine-annana.png",
+  "menthe-au-lait": "/images/boissons/jus-cocktails/menth-lait.png",
+  "passion-orange": "/images/boissons/jus-cocktails/passion-orange.png",
+  "madd-passion": "/images/boissons/jus-cocktails/madd.png",
+  // Milk-Shakes
+  "shake-choc-cafe": "/images/boissons/mil-shakes/chocolat-cafe.png",
+  "shake-choc-banane": "/images/boissons/mil-shakes/chocolat-banane.png",
+  "shake-corossol-banane": "/images/boissons/mil-shakes/lait-banane.png",
+  "shake-vanille-banane": "/images/boissons/mil-shakes/vanille-banane.png",
+  "shake-fraise": "/images/boissons/mil-shakes/fraise-lait.png",
+  "shake-vanille-cookie": "/images/boissons/mil-shakes/vanille-cookies-lait.png",
+  "shake-oreo-choc-banane": "/images/boissons/mil-shakes/oreo-chocolat-lait.png",
+  "shake-exotique-coco": "/images/boissons/mil-shakes/exotique.png",
+  // Smoothies
+  "smoothie-coco": "/images/boissons/smoothies/noix-coco.png",
+  "smoothie-fraise-mangue-banane": "/images/boissons/smoothies/fraise-mangue-banane.png",
+  "smoothie-ananas-mangue-papaye": "/images/boissons/smoothies/anana-mangue-papaye.png",
+  "smoothie-mangue-banane-orange-ananas": "/images/boissons/smoothies/mangue-banane-orange-ananas.png",
+  "smoothie-mangue-melon": "/images/boissons/smoothies/mangue-melon.png",
+  "smoothie-bouye-corossol": "/images/boissons/smoothies/bouye.png",
+  "smoothie-mangue-corossol": "/images/boissons/smoothies/mangue-carossol.png",
+  "smoothie-ananas-banane": "/images/boissons/smoothies/anana-banane.png",
+  "smoothie-melon-orange": "/images/boissons/smoothies/melon-orange.png",
+  "smoothie-melon-passion": "/images/boissons/smoothies/melon-passion.png",
+  "smoothie-coco-raisin-banane": "/images/boissons/smoothies/lait-coco-raisin.png",
+  "smoothie-banane-pommes": "/images/boissons/smoothies/banane-pomme.png",
+  "smoothie-kiwi-orange": "/images/boissons/smoothies/kiwi-orange.png",
+  "smoothie-fraise-kiwi": "/images/boissons/smoothies/kiwi-fraise.png",
+  // Detox
+  "detox-carotte-citron-gingembre": "/images/boissons/detox/carottes-citron-gingembre.png",
+  "detox-jus-carottes": "/images/boissons/detox/jus-carotte.png",
+  "detox-moringa-gingembre-citron": "/images/boissons/detox/moringa-gingembre-citron.png",
+  "detox-concombre-epinard-menthe": "/images/boissons/detox/comcombre-epinard-menth.png",
+  "detox-jus-concombre": "/images/boissons/detox/jus-concombre.png",
+  "detox-tomate-citron": "/images/boissons/detox/tomate-citron.png",
+  "detox-passion-orange-citron": "/images/boissons/detox/passion-orange-citron.png",
+  "detox-amande-miel-datte": "/images/boissons/detox/amamde-miel-datte-lait.png",
+  "detox-souchet-datte": "/images/boissons/detox/souchet-lait-datte.png",
+  // Jus Locaux
+  "bissap-rouge": "/images/boissons/jus-locaux/bisap-rouge.png",
+  "bissap-blanc-ananas": "/images/boissons/jus-locaux/bissap-blanc.png",
+  "bouye": "/images/boissons/jus-locaux/bouye.png",
+  "ditakh": "/images/boissons/jus-locaux/ditakh.png",
+  "madd-jus": "/images/boissons/jus-locaux/madd.png",
+  "sirop-classique": "/images/boissons/jus-locaux/sirop.png",
+  "sirop-gingembre-citron": "/images/boissons/jus-locaux/sirop-gngembre-citron.png",
+  "sirop-fraise-lait": "/images/boissons/jus-locaux/sirop-fraise-lait.png",
+  "sirop-menthe-lait": "/images/boissons/jus-locaux/sirop-menth-lait.png",
+  "sirop-passion-lait": "/images/boissons/jus-locaux/sirop-passion-lait.png",
+  "sirop-framboise-lait": "/images/boissons/jus-locaux/sirop-framboise.png",
+  "sirop-grenadine-lait": "/images/boissons/jus-locaux/sirop-grenadine-lait.png",
+  "sirop-orange-ananas": "/images/boissons/jus-locaux/sirop-orange-anana.png",
+  "expresso-glace": "/images/boissons/jus-locaux/expesso-glace.png",
+  "expresso-tonic": "/images/boissons/jus-locaux/expresso-tonic.png",
+  "expresso-coca": "/images/boissons/jus-locaux/expresso-coca.png",
+  "expresso-lait-glace": "/images/boissons/jus-locaux/expresso-lait-glace.png",
+  "expresso-caramel": "/images/boissons/jus-locaux/expresso-caramel.png",
+  "expresso-pistache": "/images/boissons/jus-locaux/expresso-pistache.png",
+  "expresso-menthe": "/images/boissons/jus-locaux/expresso-menth.png",
+  "expresso-agrume": "/images/boissons/jus-locaux/expresso-agrume.png",
+  // Chauds
+  "cafe-court": "/images/boissons/chauds/cafe-expresso-court.png",
+  "cafe-long": "/images/boissons/chauds/cafe-expresso-long.png",
+  "cafe-lait": "/images/boissons/chauds/cafe-expresso-lait.png",
+  "the-vert": "/images/boissons/chauds/the-vert.png",
+  "chocolat-chaud": "/images/boissons/chauds/chocolat-chaud.png",
+  "ataya": "/images/boissons/chauds/ataya.png",
 };
 
-// Helper to resolve high-quality image URL for any menu item
-const getItemImage = (item: MenuItem, categoryId: string): string => {
+// Helper to resolve image URL for any menu item
+const getItemImage = (item: MenuItem): string => {
   if (itemImageMap[item.id]) {
     return itemImageMap[item.id];
   }
 
-  // Fallback category-based images for drinks
-  if (categoryId === "cocktails") {
-    return "/cocktail-mojito.png";
-  }
-  if (categoryId === "milk-shakes") {
-    return "/milkshake.png";
-  }
-  if (categoryId === "smoothies") {
-    return "/smoothie-fruits.png";
-  }
-  if (categoryId === "detox") {
-    return "/detox-jus.png";
-  }
-  if (categoryId === "jus-locaux") {
-    if (item.id.includes("bouye")) {
-      return "/jus-bouye.png";
-    }
-    if (item.id.includes("bissap")) {
-      return "/jus-bissap.png";
-    }
-    return "/jus-bissap.png"; // default for other local juices
-  }
-  if (categoryId === "boissons-chaudes") {
-    if (item.id === "ataya") {
-      return "/ataya-tea.png";
-    }
-    return "/tea-glass.png"; // default for other hot drinks
-  }
+  // Fallbacks based on category/ID prefixes
+  if (item.id.includes("pizza")) return "/images/pizzas/pizza-reine.png";
+  if (item.id.includes("burger") || item.id.includes("chawarma") || item.id.includes("chicken") || item.id.includes("poulet")) return "/images/fast-food/chicken-pass-4.png";
+  if (item.id.includes("salade")) return "/images/salades/salade-cesar1.png";
+  if (item.id.includes("brunch")) return "/images/brunch/brunch-solo.jpg";
 
-  return "";
+  if (item.id.includes("mojito") || item.id.includes("cocktail") || item.id.includes("jus") || item.id.includes("orange") || item.id.includes("citron")) return "/images/boissons/jus-cocktails/mojitho-classique.png";
+  if (item.id.includes("shake")) return "/images/boissons/mil-shakes/lait-banane.png";
+  if (item.id.includes("smoothie")) return "/images/boissons/smoothies/fraise-mangue-banane.png";
+  if (item.id.includes("detox")) return "/images/boissons/detox/jus-concombre.png";
+  if (item.id.includes("ataya") || item.id.includes("cafe") || item.id.includes("the")) return "/images/boissons/chauds/ataya.png";
+
+  return "/images/plats-senegalais/yassa-poulet.png"; // general fallback
 };
 
 export default function FullMenu({ onAddToCart, onOrderClick }: FullMenuProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // Read tab parameter from URL, defaulting to 'plats-senegalais'
-  const activeTab = searchParams.get("tab") || "plats-senegalais";
+  // FOOD Section tab & index states
+  const activeFoodTab = searchParams.get("tab") || "plats-senegalais";
+  const [foodPairIndex, setFoodPairIndex] = useState(0);
 
-  // Local state for active beverage category
-  const [activeDrinkSubtab, setActiveDrinkSubtab] = useState("cocktails");
+  // DRINK Section tab & index states
+  const [activeDrinkTab, setActiveDrinkTab] = useState("cocktails");
+  const [drinkPairIndex, setDrinkPairIndex] = useState(0);
 
-  // Synchronize drink sub-tab if direct navigation happens to a drink sub-category
-  useEffect(() => {
-    const sub = searchParams.get("sub");
-    if (sub) {
-      setActiveDrinkSubtab(sub);
-    }
-  }, [searchParams]);
-
-  // Top-level categories
-  const mainCategories = [
-    { id: "plats-senegalais", name: "Plats Sénégalais" },
-    { id: "pizzas", name: "Pizzas" },
-    { id: "fast-food", name: "Fast Food" },
-    { id: "salades", name: "Salades" },
-    { id: "brunch", name: "Brunchs" },
-    { id: "boissons", name: "Boissons" },
+  // Food Categories
+  const foodCategories = [
+    { id: "plats-senegalais", name: "Sénégalais", icon: "/images/plats-senegalais/tiebou-diene.png", color: "#083e5b" },
+    { id: "fast-food", name: "Fast Food", icon: "/images/fast-food/chicken-pass-4.png", color: "#083e5b" },
+    { id: "pizzas", name: "Pizzas", icon: "/images/pizzas/pizza-reine.png", color: "#083e5b" },
+    { id: "salades", name: "Salades", icon: "/images/salades/salade-cesar1.png", color: "#083e5b" },
+    { id: "brunch", name: "Brunchs", icon: "/images/brunch/brunch-solo.jpg", color: "#083e5b" },
   ];
 
-  // Beverage sub-categories
+  // Drink Categories
   const drinkCategories = [
-    { id: "cocktails", name: "Cocktails" },
-    { id: "milk-shakes", name: "Milk-Shakes" },
-    { id: "smoothies", name: "Smoothies" },
-    { id: "detox", name: "Détox" },
-    { id: "jus-locaux", name: "Jus Locaux" },
-    { id: "boissons-chaudes", name: "Chauds" },
+    { id: "cocktails", name: "Jus Cocktail", icon: "/images/boissons/jus-cocktails/mojitho-classique.png", color: "#083e5b" },
+    { id: "milk-shakes", name: "Milk-Shakes", icon: "/images/boissons/mil-shakes/exotique.png", color: "#083e5b" },
+    { id: "smoothies", name: "Smoothies", icon: "/images/boissons/smoothies/fraise-mangue-banane.png", color: "#083e5b" },
+    { id: "detox", name: "Détox", icon: "/images/boissons/detox/jus-concombre.png", color: "#083e5b" },
+    { id: "jus-locaux", name: "Jus Locaux", icon: "/images/boissons/jus-locaux/bisap-rouge.png", color: "#083e5b" },
+    { id: "boissons-chaudes", name: "Chauds", icon: "/images/boissons/chauds/ataya.png", color: "#083e5b" },
   ];
 
-  // Helper to switch main tabs via URL router
-  const handleTabChange = (tabId: string) => {
-    if (tabId === "boissons") {
-      router.push(`/menu?tab=boissons&sub=${activeDrinkSubtab}`);
-    } else {
-      router.push(`/menu?tab=${tabId}`);
+  // Resolve active items for Food
+  const activeFoodCategory = menuData.find((cat) => cat.id === activeFoodTab) || menuData[0];
+  const activeFoodItems = activeFoodCategory?.items || [];
+
+  // Generate pairs for Food
+  const foodPairs = React.useMemo(() => {
+    if (activeFoodItems.length === 0) return [];
+    const res: [MenuItem, MenuItem][] = [];
+    for (let i = 0; i < activeFoodItems.length; i += 2) {
+      const left = activeFoodItems[i];
+      const right = activeFoodItems[i + 1] || activeFoodItems[0];
+      res.push([left, right]);
     }
+    return res;
+  }, [activeFoodItems]);
+
+  // Resolve active items for Drinks (Bar)
+  const activeDrinkCategory = menuData.find((cat) => cat.id === activeDrinkTab) || menuData.find((cat) => cat.id === "cocktails");
+  const activeDrinkItems = activeDrinkCategory?.items || [];
+
+  // Generate pairs for Drinks
+  const drinkPairs = React.useMemo(() => {
+    if (activeDrinkItems.length === 0) return [];
+    const res: [MenuItem, MenuItem][] = [];
+    for (let i = 0; i < activeDrinkItems.length; i += 2) {
+      const left = activeDrinkItems[i];
+      const right = activeDrinkItems[i + 1] || activeDrinkItems[0];
+      res.push([left, right]);
+    }
+    return res;
+  }, [activeDrinkItems]);
+
+  // Reset indices on category changes
+  useEffect(() => {
+    setFoodPairIndex(0);
+  }, [activeFoodTab]);
+
+  useEffect(() => {
+    setDrinkPairIndex(0);
+  }, [activeDrinkTab]);
+
+  const handleFoodTabChange = (tabId: string) => {
+    router.push(`/menu?tab=${tabId}`);
   };
 
-  // Helper to switch drink sub-tabs via URL router
-  const handleDrinkSubtabChange = (subtabId: string) => {
-    setActiveDrinkSubtab(subtabId);
-    router.push(`/menu?tab=boissons&sub=${subtabId}`);
+  const handleDrinkTabChange = (tabId: string) => {
+    setActiveDrinkTab(tabId);
   };
 
-  // Determine current category data to display
-  const currentCategory = menuData.find((cat) => {
-    if (activeTab === "boissons") {
-      return cat.id === activeDrinkSubtab;
-    }
-    return cat.id === activeTab;
-  });
+  // Helper for layout: Stacked Titles
+  const formatStackedTitle = (name: string) => {
+    const parts = name.split(" ");
+    if (parts.length <= 1) return <>{name}</>;
+    const mid = Math.ceil(parts.length / 2);
+    const firstHalf = parts.slice(0, mid).join(" ");
+    const secondHalf = parts.slice(mid).join(" ");
+    return (
+      <>
+        {firstHalf}
+        <br />
+        {secondHalf}
+      </>
+    );
+  };
 
-  const isBoissons = activeTab === "boissons";
-
-  return (
-    <div style={styles.menuContainer}>
-      {/* Header */}
-      <div style={styles.sectionHeading}>
-        <h1 className="font-display" style={styles.secTitle}>
-          Notre Carte Complète
-        </h1>
-        <span style={styles.preTitle}>Découvrez l'authenticité de nos saveurs</span>
-        <div style={styles.titleDivider} />
-      </div>
-
-      {/* Main Tabs */}
-      <div style={styles.tabsContainer}>
-        {mainCategories.map((cat) => {
-          const isActive = activeTab === cat.id;
+  // Helper for pagination numbers: "01 02 03..."
+  const renderNumbersPagination = (count: number, currentIdx: number, setIdx: (idx: number) => void) => {
+    if (count <= 1) return null;
+    return (
+      <div className="fbx-numbers-pagination" style={{ marginTop: "40px" }}>
+        {Array.from({ length: count }).map((_, idx) => {
+          const isActive = idx === currentIdx;
           return (
             <button
-              key={cat.id}
-              onClick={() => handleTabChange(cat.id)}
-              style={{
-                ...styles.tabBtn,
-                ...(isActive ? styles.activeTabBtn : {}),
-              }}
+              key={idx}
+              type="button"
+              className={`fbx-number-dot ${isActive ? "active" : ""}`}
+              onClick={() => setIdx(idx)}
             >
-              {cat.name}
+              {String(idx + 1).padStart(2, "0")}
             </button>
           );
         })}
       </div>
+    );
+  };
 
-      {/* Subtabs for Drinks */}
-      {isBoissons && (
-        <div style={styles.subtabsContainer}>
-          {drinkCategories.map((sub) => {
-            const isActive = activeDrinkSubtab === sub.id;
+  const currentFoodPair = foodPairs[foodPairIndex] || [null, null];
+  const leftFoodItem = currentFoodPair[0];
+  const rightFoodItem = currentFoodPair[1];
+
+  const currentDrinkPair = drinkPairs[drinkPairIndex] || [null, null];
+  const leftDrinkItem = currentDrinkPair[0];
+  const rightDrinkItem = currentDrinkPair[1];
+
+  return (
+    <div className="fbx-menu-wrapper-v2">
+
+      {/* ==========================================
+         SECTION 1: MENU (FOOD)
+         ========================================== */}
+      <section className="fbx-menu-section" style={{ marginBottom: "120px" }}>
+
+        {/* MENU Title Header */}
+        <div className="fbx-menu-main-header">
+          <div className="fbx-header-line" />
+          <h1 className="fbx-menu-main-title font-display">MENU</h1>
+          <div className="fbx-header-line" />
+        </div>
+
+        {/* Circular Category Tabs */}
+        <div className="fbx-circular-tabs-container">
+          {foodCategories.map((cat) => {
+            const isActive = activeFoodTab === cat.id;
             return (
               <button
-                key={sub.id}
-                onClick={() => handleDrinkSubtabChange(sub.id)}
-                style={{
-                  ...styles.subtabBtn,
-                  ...(isActive ? styles.activeSubtabBtn : {}),
-                }}
+                key={cat.id}
+                onClick={() => handleFoodTabChange(cat.id)}
+                className={`fbx-circular-tab-btn ${isActive ? "active" : ""}`}
+                style={{ "--tab-color": cat.color } as React.CSSProperties}
               >
-                {sub.name}
+                <div className="fbx-circular-tab-img-wrap">
+                  <img src={cat.icon} alt={cat.name} className="fbx-circular-tab-img" />
+                </div>
+                <span className="fbx-circular-tab-label">{cat.name}</span>
               </button>
             );
           })}
         </div>
-      )}
 
-      {/* Content Section */}
-      {currentCategory ? (
-        <div style={styles.contentArea}>
-          {!isBoissons ? (
-            /* Grid of Cards for Food & Brunch */
-            <div style={styles.grid}>
-              {currentCategory.items.map((item) => {
-                const cardImg = getItemImage(item, currentCategory.id);
-                return (
-                  <div key={item.id} className="menu-detail-card" style={styles.card}>
-                    {cardImg && (
-                      <div
-                        style={{
-                          ...styles.cardImgHeader,
-                          backgroundImage: `url('${cardImg}')`,
-                        }}
-                      />
-                    )}
-                    <div style={styles.cardBody}>
-                      <div style={styles.cardTitleRow}>
-                        <h3 style={styles.cardTitle}>{item.name}</h3>
-                        {item.pieces && (
-                          <span style={styles.cardPiecesBadge}>{item.pieces} Pcs</span>
-                        )}
-                      </div>
+        {/* Split Plate Carousel */}
+        {leftFoodItem && rightFoodItem && (
+          <>
+            <div className="fbx-split-menu-layout fbx-desktop-only">
+              {/* LEFT SIDE DETAILS */}
+              <div className="fbx-side-details fbx-side-details-left">
+                <button
+                  type="button"
+                  className="fbx-custom-nav-btn fbx-custom-nav-btn-left"
+                  onClick={() => setFoodPairIndex((prev) => (prev - 1 + foodPairs.length) % foodPairs.length)}
+                  aria-label="Plat précédent"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 12h11M5 12c0-1.66 1.79-3 4-3v6c-2.21 0-4-1.34-4-3z" />
+                  </svg>
+                </button>
 
-                      {item.description && (
-                        <p style={styles.cardDescription}>{item.description}</p>
-                      )}
+                <h2 className="fbx-split-item-name font-display">
+                  {formatStackedTitle(leftFoodItem.name)}
+                </h2>
 
-                      {/* Details for Brunches */}
-                      {item.details && item.details.length > 0 && (
-                        <ul style={styles.detailsList}>
-                          {item.details.map((detail, idx) => (
-                            <li key={idx} style={styles.detailsItem}>
-                              <span style={styles.checkIcon}>✓</span>
-                              {detail}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                {leftFoodItem.description && (
+                  <p className="fbx-split-item-desc">{leftFoodItem.description}</p>
+                )}
 
-                      <div style={styles.cardFooter}>
-                        <div style={styles.priceTag}>
-                          {item.price.toLocaleString("fr-FR")} F CFA
-                        </div>
-                        <div style={styles.btnGroup}>
-                          <button
-                            className="gold-btn gold-btn-solid"
-                            onClick={onOrderClick}
-                            style={styles.cardBtn}
-                          >
-                            Commander
-                          </button>
-                          <button
-                            className="gold-btn"
-                            onClick={() => onAddToCart(item)}
-                            style={styles.cardBtn}
-                          >
-                            + Panier
-                          </button>
-                        </div>
-                      </div>
-                    </div>
+                <div className="fbx-split-item-price">
+                  {leftFoodItem.price.toLocaleString("fr-FR")} FCFA
+                </div>
+              </div>
+
+              {/* CENTER PLATES */}
+              <div className="fbx-split-plate-wrapper">
+                <div className="fbx-full-plate-outer fbx-full-plate-outer-left">
+                  <div className="fbx-full-plate">
+                    <img src={getItemImage(leftFoodItem)} alt={leftFoodItem.name} className="fbx-full-plate-img" />
                   </div>
-                );
-              })}
-            </div>
-          ) : (
-            /* Dotted Double Column Drink List with Images */
-            <div style={styles.drinksContainer}>
-              {currentCategory.items.map((item) => {
-                const imgUrl = getItemImage(item, currentCategory.id);
-                return (
-                  <div key={item.id} className="drink-item-row">
-                    {imgUrl && (
-                      <div className="drink-image-wrapper">
-                        <img
-                          src={imgUrl}
-                          alt={item.name}
-                          className="drink-thumbnail-img"
-                        />
-                      </div>
-                    )}
-                    <div style={styles.drinkInfo}>
-                      <span className="drink-name-text" style={styles.drinkName}>
-                        {item.name}
-                      </span>
-                      {item.description && (
-                        <span style={styles.drinkDesc}>{item.description}</span>
-                      )}
-                    </div>
-                    <div style={styles.drinkLeader} />
-                    <div style={styles.drinkPriceGroup}>
-                      <span style={styles.drinkPrice}>
-                        {item.price.toLocaleString("fr-FR")} F
-                      </span>
-                      <button
-                        onClick={() => onAddToCart(item)}
-                        style={styles.addDrinkBtn}
-                        className="drink-add-btn"
-                        title="Ajouter au panier"
-                      >
-                        +
-                      </button>
-                    </div>
+                </div>
+
+                <div className="fbx-full-plate-outer fbx-full-plate-outer-right">
+                  <div className="fbx-full-plate">
+                    <img src={getItemImage(rightFoodItem)} alt={rightFoodItem.name} className="fbx-full-plate-img" />
                   </div>
-                );
-              })}
+                </div>
+
+                {/* Hover buttons — outside rotated plates, perfectly straight */}
+                <button type="button" className="fbx-hover-order-btn fbx-hover-order-btn-left" onClick={() => onAddToCart(leftFoodItem)}>
+                  Commander
+                </button>
+                <button type="button" className="fbx-hover-order-btn fbx-hover-order-btn-right" onClick={() => onAddToCart(rightFoodItem)}>
+                  Commander
+                </button>
+              </div>
+
+              {/* RIGHT SIDE DETAILS */}
+              <div className="fbx-side-details fbx-side-details-right">
+                <button
+                  type="button"
+                  className="fbx-custom-nav-btn fbx-custom-nav-btn-right"
+                  onClick={() => setFoodPairIndex((prev) => (prev + 1) % foodPairs.length)}
+                  aria-label="Plat suivant"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 12h11M15 9v6M15 9h4M15 11h5M15 13h5M15 15h4" />
+                  </svg>
+                </button>
+
+                <h2 className="fbx-split-item-name font-display">
+                  {formatStackedTitle(rightFoodItem.name)}
+                </h2>
+
+                {rightFoodItem.description && (
+                  <p className="fbx-split-item-desc">{rightFoodItem.description}</p>
+                )}
+
+                <div className="fbx-split-item-price">
+                  {rightFoodItem.price.toLocaleString("fr-FR")} FCFA
+                </div>
+              </div>
             </div>
-          )}
+
+            {/* MOBILE LAYOUT */}
+            <div className="fbx-mobile-only fbx-mobile-menu-layout">
+              {/* Stacked plates */}
+              <div className="fbx-mobile-stacked-items">
+                {/* LEFT ITEM */}
+                <div className="fbx-mobile-item-card">
+                  <div className="fbx-mobile-item-img-wrap">
+                    <button
+                      type="button"
+                      className="fbx-mobile-img-nav-btn left"
+                      onClick={() => setFoodPairIndex((prev) => (prev - 1 + foodPairs.length) % foodPairs.length)}
+                      aria-label="Plat précédent"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <img src={getItemImage(leftFoodItem)} alt={leftFoodItem.name} className="fbx-mobile-item-img" />
+                    <button
+                      type="button"
+                      className="fbx-mobile-img-nav-btn right"
+                      onClick={() => setFoodPairIndex((prev) => (prev + 1) % foodPairs.length)}
+                      aria-label="Plat suivant"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="fbx-mobile-item-details">
+                    <h3 className="fbx-mobile-item-name font-display">{leftFoodItem.name}</h3>
+                    {leftFoodItem.description && <p className="fbx-mobile-item-desc">{leftFoodItem.description}</p>}
+                    <div className="fbx-mobile-item-price">{leftFoodItem.price.toLocaleString("fr-FR")} FCFA</div>
+                    <button type="button" className="fbx-mobile-order-btn" onClick={() => onAddToCart(leftFoodItem)}>
+                      Commander
+                    </button>
+                  </div>
+                </div>
+
+                <div className="fbx-mobile-item-divider" />
+
+                {/* RIGHT ITEM */}
+                <div className="fbx-mobile-item-card">
+                  <div className="fbx-mobile-item-img-wrap">
+                    <button
+                      type="button"
+                      className="fbx-mobile-img-nav-btn left"
+                      onClick={() => setFoodPairIndex((prev) => (prev - 1 + foodPairs.length) % foodPairs.length)}
+                      aria-label="Plat précédent"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <img src={getItemImage(rightFoodItem)} alt={rightFoodItem.name} className="fbx-mobile-item-img" />
+                    <button
+                      type="button"
+                      className="fbx-mobile-img-nav-btn right"
+                      onClick={() => setFoodPairIndex((prev) => (prev + 1) % foodPairs.length)}
+                      aria-label="Plat suivant"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="fbx-mobile-item-details">
+                    <h3 className="fbx-mobile-item-name font-display">{rightFoodItem.name}</h3>
+                    {rightFoodItem.description && <p className="fbx-mobile-item-desc">{rightFoodItem.description}</p>}
+                    <div className="fbx-mobile-item-price">{rightFoodItem.price.toLocaleString("fr-FR")} FCFA</div>
+                    <button type="button" className="fbx-mobile-order-btn" onClick={() => onAddToCart(rightFoodItem)}>
+                      Commander
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Numbers Pagination (at the bottom of texts) */}
+            {renderNumbersPagination(foodPairs.length, foodPairIndex, setFoodPairIndex)}
+          </>
+        )}
+      </section>
+
+      {/* ==========================================
+         SECTION 2: BAR (DRINKS)
+         ========================================== */}
+      <section className="fbx-bar-section" style={{ marginBottom: "120px" }}>
+
+        {/* BAR Title Header */}
+        <div className="fbx-menu-main-header">
+          <div className="fbx-header-line" />
+          <h1 className="fbx-menu-main-title font-display">BAR</h1>
+          <div className="fbx-header-line" />
         </div>
-      ) : (
-        <div style={styles.noData}>Aucun produit trouvé dans cette catégorie.</div>
-      )}
+
+        {/* Circular Category Tabs for Bar */}
+        <div className="fbx-circular-tabs-container">
+          {drinkCategories.map((cat) => {
+            const isActive = activeDrinkTab === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => handleDrinkTabChange(cat.id)}
+                className={`fbx-circular-tab-btn ${isActive ? "active" : ""}`}
+                style={{ "--tab-color": cat.color } as React.CSSProperties}
+              >
+                <div className="fbx-circular-tab-img-wrap">
+                  <img src={cat.icon} alt={cat.name} className="fbx-circular-tab-img" />
+                </div>
+                <span className="fbx-circular-tab-label">{cat.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Side-by-Side Tall Glasses Carousel */}
+        {leftDrinkItem && rightDrinkItem && (
+          <>
+            <div className="fbx-split-menu-layout fbx-desktop-only">
+              {/* LEFT SIDE DETAILS */}
+              <div className="fbx-side-details fbx-side-details-left">
+                <button
+                  type="button"
+                  className="fbx-custom-nav-btn fbx-custom-nav-btn-left"
+                  onClick={() => setDrinkPairIndex((prev) => (prev - 1 + drinkPairs.length) % drinkPairs.length)}
+                  aria-label="Boisson précédente"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 12h11M5 12c0-1.66 1.79-3 4-3v6c-2.21 0-4-1.34-4-3z" />
+                  </svg>
+                </button>
+
+                <h2 className="fbx-split-item-name font-display">
+                  {formatStackedTitle(leftDrinkItem.name)}
+                </h2>
+
+                {leftDrinkItem.description && (
+                  <p className="fbx-split-item-desc">{leftDrinkItem.description}</p>
+                )}
+
+                <div className="fbx-split-item-price">
+                  {leftDrinkItem.price.toLocaleString("fr-FR")} FCFA
+                </div>
+              </div>
+
+              {/* CENTER GLASSES */}
+              <div className="fbx-split-glasses-wrapper">
+                <div className="fbx-glass-outer fbx-glass-outer-left">
+                  <img src={getItemImage(leftDrinkItem)} alt={leftDrinkItem.name} className="fbx-glass-img" />
+                  <button type="button" className="fbx-hover-order-btn fbx-hover-order-btn-glass" onClick={() => onAddToCart(leftDrinkItem)}>
+                    Commander
+                  </button>
+                </div>
+
+                <div className="fbx-glass-outer fbx-glass-outer-right">
+                  <img src={getItemImage(rightDrinkItem)} alt={rightDrinkItem.name} className="fbx-glass-img" />
+                  <button type="button" className="fbx-hover-order-btn fbx-hover-order-btn-glass" onClick={() => onAddToCart(rightDrinkItem)}>
+                    Commander
+                  </button>
+                </div>
+              </div>
+
+              {/* RIGHT SIDE DETAILS */}
+              <div className="fbx-side-details fbx-side-details-right">
+                <button
+                  type="button"
+                  className="fbx-custom-nav-btn fbx-custom-nav-btn-right"
+                  onClick={() => setDrinkPairIndex((prev) => (prev + 1) % drinkPairs.length)}
+                  aria-label="Boisson suivante"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 12h11M15 9v6M15 9h4M15 11h5M15 13h5M15 15h4" />
+                  </svg>
+                </button>
+
+                <h2 className="fbx-split-item-name font-display">
+                  {formatStackedTitle(rightDrinkItem.name)}
+                </h2>
+
+                {rightDrinkItem.description && (
+                  <p className="fbx-split-item-desc">{rightDrinkItem.description}</p>
+                )}
+
+                <div className="fbx-split-item-price">
+                  {rightDrinkItem.price.toLocaleString("fr-FR")} FCFA
+                </div>
+              </div>
+            </div>
+
+            {/* MOBILE LAYOUT */}
+            <div className="fbx-mobile-only fbx-mobile-menu-layout">
+              {/* Stacked glasses */}
+              <div className="fbx-mobile-stacked-items">
+                {/* LEFT ITEM */}
+                <div className="fbx-mobile-item-card">
+                  <div className="fbx-mobile-item-img-wrap fbx-mobile-item-glass-wrap">
+                    <button
+                      type="button"
+                      className="fbx-mobile-img-nav-btn left"
+                      onClick={() => setDrinkPairIndex((prev) => (prev - 1 + drinkPairs.length) % drinkPairs.length)}
+                      aria-label="Boisson précédente"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <img src={getItemImage(leftDrinkItem)} alt={leftDrinkItem.name} className="fbx-mobile-item-img fbx-mobile-glass-img" />
+                    <button
+                      type="button"
+                      className="fbx-mobile-img-nav-btn right"
+                      onClick={() => setDrinkPairIndex((prev) => (prev + 1) % drinkPairs.length)}
+                      aria-label="Boisson suivante"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="fbx-mobile-item-details">
+                    <h3 className="fbx-mobile-item-name font-display">{leftDrinkItem.name}</h3>
+                    {leftDrinkItem.description && <p className="fbx-mobile-item-desc">{leftDrinkItem.description}</p>}
+                    <div className="fbx-mobile-item-price">{leftDrinkItem.price.toLocaleString("fr-FR")} FCFA</div>
+                    <button type="button" className="fbx-mobile-order-btn" onClick={() => onAddToCart(leftDrinkItem)}>
+                      Commander
+                    </button>
+                  </div>
+                </div>
+
+                <div className="fbx-mobile-item-divider" />
+
+                {/* RIGHT ITEM */}
+                <div className="fbx-mobile-item-card">
+                  <div className="fbx-mobile-item-img-wrap fbx-mobile-item-glass-wrap">
+                    <button
+                      type="button"
+                      className="fbx-mobile-img-nav-btn left"
+                      onClick={() => setDrinkPairIndex((prev) => (prev - 1 + drinkPairs.length) % drinkPairs.length)}
+                      aria-label="Boisson précédente"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <img src={getItemImage(rightDrinkItem)} alt={rightDrinkItem.name} className="fbx-mobile-item-img fbx-mobile-glass-img" />
+                    <button
+                      type="button"
+                      className="fbx-mobile-img-nav-btn right"
+                      onClick={() => setDrinkPairIndex((prev) => (prev + 1) % drinkPairs.length)}
+                      aria-label="Boisson suivante"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="fbx-mobile-item-details">
+                    <h3 className="fbx-mobile-item-name font-display">{rightDrinkItem.name}</h3>
+                    {rightDrinkItem.description && <p className="fbx-mobile-item-desc">{rightDrinkItem.description}</p>}
+                    <div className="fbx-mobile-item-price">{rightDrinkItem.price.toLocaleString("fr-FR")} FCFA</div>
+                    <button type="button" className="fbx-mobile-order-btn" onClick={() => onAddToCart(rightDrinkItem)}>
+                      Commander
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Numbers Pagination (at the bottom of texts) */}
+            {renderNumbersPagination(drinkPairs.length, drinkPairIndex, setDrinkPairIndex)}
+          </>
+        )}
+      </section>
+
     </div>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  menuContainer: {
-    maxWidth: "1200px",
-    margin: "0 auto",
-    padding: "120px 24px 80px 24px",
-    position: "relative",
-    zIndex: 2,
-  },
-  sectionHeading: {
-    textAlign: "center",
-    marginBottom: "40px",
-  },
-  preTitle: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.85rem",
-    textTransform: "uppercase",
-    letterSpacing: "0.15em",
-    color: "#083E5B",
-    opacity: 0.8,
-    fontWeight: "500",
-    marginTop: "8px",
-    display: "block",
-  },
-  secTitle: {
-    fontSize: "3.6rem",
-    color: "#083E5B",
-    lineHeight: "1.1",
-  },
-  titleDivider: {
-    width: "60px",
-    height: "2px",
-    background: "#083E5B",
-    margin: "16px auto 0 auto",
-  },
-  tabsContainer: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: "12px",
-    marginBottom: "24px",
-  },
-  tabBtn: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.9rem",
-    fontWeight: "600",
-    textTransform: "uppercase",
-    letterSpacing: "0.05em",
-    padding: "12px 24px",
-    background: "rgba(255, 255, 255, 0.1)",
-    border: "1px solid rgba(8, 62, 91, 0.35)",
-    color: "#083E5B",
-    borderRadius: "8px",
-    cursor: "pointer",
-    transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
-  },
-  activeTabBtn: {
-    background: "#083E5B",
-    border: "1px solid #083E5B",
-    color: "#FFFFFF",
-    boxShadow: "0 6px 20px rgba(8, 62, 91, 0.3)",
-  },
-  subtabsContainer: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: "8px",
-    marginBottom: "36px",
-    padding: "8px",
-    background: "rgba(255, 255, 255, 0.01)",
-    border: "1px solid rgba(255, 255, 255, 0.04)",
-    borderRadius: "10px",
-    maxWidth: "800px",
-    margin: "0 auto 36px auto",
-  },
-  subtabBtn: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.8rem",
-    fontWeight: "500",
-    padding: "8px 16px",
-    background: "transparent",
-    border: "1px solid transparent",
-    color: "#083E5B",
-    opacity: 0.85,
-    borderRadius: "6px",
-    cursor: "pointer",
-    transition: "all 0.25s ease",
-  },
-  activeSubtabBtn: {
-    border: "1px solid rgba(8, 62, 91, 0.4)",
-    color: "#083E5B",
-    background: "rgba(8, 62, 91, 0.08)",
-  },
-  contentArea: {
-    marginTop: "20px",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
-    gap: "30px",
-  },
-  card: {
-    background: "rgba(10, 10, 12, 0.65)",
-    border: "1px solid rgba(197, 168, 128, 0.15)",
-    borderRadius: "0px",
-    overflow: "hidden",
-    display: "flex",
-    flexDirection: "column",
-    backdropFilter: "blur(12px)",
-    boxShadow: "0 10px 30px rgba(0, 0, 0, 0.4)",
-    transition: "all 0.3s ease",
-  },
-  cardImgHeader: {
-    height: "180px",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    borderBottom: "1px solid rgba(197, 168, 128, 0.15)",
-  },
-  cardBody: {
-    padding: "24px",
-    display: "flex",
-    flexDirection: "column",
-    flex: 1,
-  },
-  cardTitleRow: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    gap: "12px",
-    marginBottom: "12px",
-  },
-  cardTitle: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "1.25rem",
-    fontWeight: "600",
-    color: "#fff",
-  },
-  cardPiecesBadge: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.72rem",
-    fontWeight: "600",
-    color: "var(--gold)",
-    background: "rgba(197, 168, 128, 0.12)",
-    border: "1px solid rgba(197, 168, 128, 0.25)",
-    padding: "3px 8px",
-    borderRadius: "4px",
-    textTransform: "uppercase",
-  },
-  cardDescription: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.88rem",
-    color: "var(--text-muted)",
-    lineHeight: "1.5",
-    fontWeight: "300",
-    marginBottom: "20px",
-  },
-  detailsList: {
-    listStyle: "none",
-    padding: 0,
-    margin: "0 0 24px 0",
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-  },
-  detailsItem: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.85rem",
-    color: "var(--text-muted)",
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    fontWeight: "300",
-  },
-  checkIcon: {
-    color: "var(--gold)",
-    fontWeight: "700",
-  },
-  cardFooter: {
-    marginTop: "auto",
-    display: "flex",
-    flexDirection: "column",
-    gap: "16px",
-  },
-  priceTag: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "1.15rem",
-    fontWeight: "700",
-    color: "var(--gold-bright)",
-  },
-  btnGroup: {
-    display: "flex",
-    gap: "10px",
-    width: "100%",
-  },
-  cardBtn: {
-    flex: 1,
-    padding: "10px 14px",
-    fontSize: "0.75rem",
-  },
-  drinksContainer: {
-    maxWidth: "960px",
-    margin: "0 auto",
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(420px, 1fr))",
-    columnGap: "48px",
-    rowGap: "20px",
-    padding: "24px",
-    background: "rgba(10, 10, 12, 0.5)",
-    border: "1px solid rgba(197, 168, 128, 0.1)",
-    borderRadius: "0px",
-    backdropFilter: "blur(8px)",
-  },
-  drinkRow: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: "10px 0",
-    borderBottom: "1px dashed rgba(255, 255, 255, 0.05)",
-  },
-  drinkInfo: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "2px",
-    flex: "0 1 auto",
-  },
-  drinkName: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.95rem",
-    fontWeight: "500",
-    color: "#fff",
-  },
-  drinkDesc: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.78rem",
-    color: "var(--text-muted)",
-    fontWeight: "300",
-  },
-  drinkLeader: {
-    flex: "1 1 auto",
-    borderBottom: "1px dotted rgba(197, 168, 128, 0.2)",
-    margin: "0 12px",
-    alignSelf: "flex-end",
-    marginBottom: "5px",
-  },
-  drinkPriceGroup: {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    flex: "0 0 auto",
-  },
-  drinkPrice: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.95rem",
-    fontWeight: "600",
-    color: "var(--gold-bright)",
-  },
-  addDrinkBtn: {
-    width: "24px",
-    height: "24px",
-    borderRadius: "50%",
-    background: "transparent",
-    border: "1px solid var(--gold-border)",
-    color: "var(--gold)",
-    fontSize: "0.95rem",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    cursor: "pointer",
-    transition: "all 0.2s ease",
-    padding: 0,
-    lineHeight: 1,
-  },
-  noData: {
-    textAlign: "center",
-    fontFamily: "var(--font-sans)",
-    color: "var(--text-muted)",
-    padding: "40px",
-  },
-};

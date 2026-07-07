@@ -209,7 +209,7 @@ export default function ContactPage() {
                   </svg>
                   <div>
                     <strong>Téléphone :</strong><br />
-                    <a href="tel:+221770000000">+221 77 000 00 00</a>
+                    <a href="tel:+221772642163">+221 77 264 21 63</a>
                   </div>
                 </div>
 

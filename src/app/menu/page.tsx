@@ -6,14 +6,15 @@ import Navbar from "@/components/Navbar";
 import FullMenu from "@/components/FullMenu";
 import CartSidebar, { CartItem } from "@/components/CartSidebar";
 import OrderModal from "@/components/OrderModal";
+import ItemDetailModal from "@/components/ItemDetailModal";
 import { MenuItem } from "@/data/menu";
 
 export default function MenuPage() {
   return (
     <Suspense
       fallback={
-        <div style={{ textAlign: "center", padding: "120px 24px", color: "var(--gold)", fontFamily: "var(--font-sans)", background: "#050506", minHeight: "100vh" }}>
-          Chargement de la page...
+        <div className="menu-page-dark" style={{ textAlign: "center", padding: "120px 24px", color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-sans)", minHeight: "100vh" }}>
+          Chargement de la carte...
         </div>
       }
     >
@@ -30,6 +31,8 @@ function MenuPageContent() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isOrderOpen, setIsOrderOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
+  const [activeDetailItem, setActiveDetailItem] = useState<MenuItem | null>(null);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   // Mark as client-side to avoid hydration warnings
   useEffect(() => {
@@ -51,33 +54,41 @@ function MenuPageContent() {
     }
   }, [cartItems, isClient]);
 
-  // Add item to cart
-  const handleAddToCart = (item: MenuItem & { customDetails?: string }) => {
+  // Open item detail modal when user clicks to order
+  const handleAddToCart = (item: MenuItem) => {
+    setActiveDetailItem(item);
+    setIsDetailOpen(true);
+  };
+
+  // Add customized item to cart from details modal
+  const handleConfirmDetail = (customItem: MenuItem & { customDetails?: string; image?: string; quantity: number; price: number }) => {
     setCartItems((prevItems) => {
       const existingIdx = prevItems.findIndex(
         (prevItem) =>
-          prevItem.id === item.id && prevItem.customDetails === item.customDetails
+          prevItem.id === customItem.id && prevItem.customDetails === customItem.customDetails
       );
 
       if (existingIdx > -1) {
         const newItems = [...prevItems];
-        newItems[existingIdx].quantity += 1;
+        newItems[existingIdx].quantity += customItem.quantity;
         return newItems;
       } else {
         return [
           ...prevItems,
           {
-            id: item.id,
-            name: item.name,
-            price: item.price,
-            quantity: 1,
-            customDetails: item.customDetails,
+            id: customItem.id,
+            name: customItem.name,
+            price: customItem.price,
+            quantity: customItem.quantity,
+            customDetails: customItem.customDetails,
+            image: customItem.image,
           },
         ];
       }
     });
 
-    setIsCartOpen(true);
+    setIsDetailOpen(false);
+    setIsCartOpen(true); // Open the basket modal immediately!
   };
 
   // Update quantity in cart
@@ -119,11 +130,7 @@ function MenuPageContent() {
   const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <>
-      {/* Visual Accents - Left & Right Marble Veins */}
-      <div className="marble-border marble-border-left" />
-      <div className="marble-border marble-border-right" />
-
+    <div className="menu-page-dark">
       {/* Main Header / Navbar */}
       <Navbar
         cartCount={totalCartCount}
@@ -146,7 +153,7 @@ function MenuPageContent() {
             </div>
             <div style={styles.footerContact}>
               <h4 style={styles.contactTitle}>Contact & Commandes</h4>
-              <p style={styles.contactText}>Téléphone : +221 XX XXX XX XX</p>
+              <p style={styles.contactText}>Téléphone : +221 77 264 21 63</p>
               <p style={styles.contactText}>Dakar, Sénégal</p>
             </div>
           </div>
@@ -174,7 +181,15 @@ function MenuPageContent() {
         onClose={() => setIsOrderOpen(false)}
         onClearCart={handleClearCart}
       />
-    </>
+
+      {/* Item Detail Customization Modal */}
+      <ItemDetailModal
+        isOpen={isDetailOpen}
+        item={activeDetailItem}
+        onClose={() => setIsDetailOpen(false)}
+        onConfirm={handleConfirmDetail}
+      />
+    </div>
   );
 }
 

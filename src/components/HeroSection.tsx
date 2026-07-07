@@ -17,7 +17,7 @@ export default function HeroSection({ onExploreClick, onOrderClick }: HeroSectio
         >
           <div
             className="hero-mobile-image"
-            style={{ backgroundImage: "url('/tiebou-diene.png')" }}
+            style={{ backgroundImage: "url('/images/plats-senegalais/tiebou-diene.png')" }}
           />
           {/* Transparent content overlay on the left */}
           <div className="card-content-left hero-content">
@@ -68,7 +68,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   cardContainer: {
     minHeight: "440px",
-    borderRadius: "0px",
+    borderRadius: "24px",
     overflow: "hidden",
   },
   badge: {

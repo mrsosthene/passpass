@@ -8,6 +8,7 @@ import FeaturedDishes from "@/components/FeaturedDishes";
 import MenuGrid from "@/components/MenuGrid";
 import CartSidebar, { CartItem } from "@/components/CartSidebar";
 import OrderModal from "@/components/OrderModal";
+import ItemDetailModal from "@/components/ItemDetailModal";
 import FloatingContact from "@/components/FloatingContact";
 import { MenuItem } from "@/data/menu";
 
@@ -18,6 +19,8 @@ export default function Home() {
   const [isOrderOpen, setIsOrderOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
+  const [activeDetailItem, setActiveDetailItem] = useState<MenuItem | null>(null);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   // Load initial cart from localStorage and flag client rendering
   useEffect(() => {
@@ -46,35 +49,41 @@ export default function Home() {
     }
   }, [cartItems, isClient]);
 
-  // Add item to cart
-  const handleAddToCart = (item: MenuItem & { customDetails?: string }) => {
+  // Open item detail modal when user clicks to order
+  const handleAddToCart = (item: MenuItem) => {
+    setActiveDetailItem(item);
+    setIsDetailOpen(true);
+  };
+
+  // Add customized item to cart from details modal
+  const handleConfirmDetail = (customItem: MenuItem & { customDetails?: string; image?: string; quantity: number; price: number }) => {
     setCartItems((prevItems) => {
-      // Find if item already exists in the cart with the same ID and customDetails
       const existingIdx = prevItems.findIndex(
         (prevItem) =>
-          prevItem.id === item.id && prevItem.customDetails === item.customDetails
+          prevItem.id === customItem.id && prevItem.customDetails === customItem.customDetails
       );
 
       if (existingIdx > -1) {
         const newItems = [...prevItems];
-        newItems[existingIdx].quantity += 1;
+        newItems[existingIdx].quantity += customItem.quantity;
         return newItems;
       } else {
         return [
           ...prevItems,
           {
-            id: item.id,
-            name: item.name,
-            price: item.price,
-            quantity: 1,
-            customDetails: item.customDetails,
+            id: customItem.id,
+            name: customItem.name,
+            price: customItem.price,
+            quantity: customItem.quantity,
+            customDetails: customItem.customDetails,
+            image: customItem.image,
           },
         ];
       }
     });
 
-    // Automatically open cart sidebar to give micro-feedback
-    setIsCartOpen(true);
+    setIsDetailOpen(false);
+    setIsCartOpen(true); // Open the basket modal immediately!
   };
 
   // Update quantity in cart
@@ -174,7 +183,7 @@ export default function Home() {
               </div>
               <div style={styles.footerContact}>
                 <h4 style={styles.contactTitle}>Contact & Commandes</h4>
-                <p style={styles.contactText}>Téléphone : +221 XX XXX XX XX</p>
+                <p style={styles.contactText}>Téléphone : +221 77 264 21 63</p>
                 <p style={styles.contactText}>Dakar, Sénégal</p>
               </div>
             </div>
@@ -202,6 +211,14 @@ export default function Home() {
         cartItems={cartItems}
         onClose={() => setIsOrderOpen(false)}
         onClearCart={handleClearCart}
+      />
+
+      {/* Item Detail Customization Modal */}
+      <ItemDetailModal
+        isOpen={isDetailOpen}
+        item={activeDetailItem}
+        onClose={() => setIsDetailOpen(false)}
+        onConfirm={handleConfirmDetail}
       />
 
       <FloatingContact onOrderToggle={() => setIsOrderOpen(true)} />

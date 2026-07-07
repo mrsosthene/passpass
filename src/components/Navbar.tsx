@@ -73,7 +73,7 @@ export default function Navbar({
 
   return (
     <header style={headerStyle} className="floating-navbar">
-      <div style={styles.container}>
+      <div style={styles.container} className="floating-navbar-container">
         {/* Logo */}
         <div className="logo-container" style={styles.logo} onClick={() => {
           if (pathname === "/") {
@@ -87,9 +87,9 @@ export default function Navbar({
             alt="Pass-Pass Restaurant Logo"
             className="nav-logo-img"
           />
-          <div style={styles.logoTextGroup}>
-            <span style={styles.logoPass}>PASS-PASS</span>
-            <div style={styles.logoSubtitle}>RESTAURANT</div>
+          <div style={styles.logoTextGroup} className="logo-text-group">
+            <span style={styles.logoPass} className="logo-pass">PASS-PASS</span>
+            <div style={styles.logoSubtitle} className="logo-subtitle">RESTAURANT</div>
           </div>
         </div>
 
@@ -126,8 +126,8 @@ export default function Navbar({
         </nav>
 
         {/* Actions */}
-        <div style={styles.actions}>
-          <button style={styles.cartBtn} onClick={onCartToggle} aria-label="Voir le panier">
+        <div style={styles.actions} className="nav-actions-group">
+          <button style={styles.cartBtn} className="nav-cart-btn" onClick={onCartToggle} aria-label="Voir le panier">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="9" cy="21" r="1" />
               <circle cx="20" cy="21" r="1" />
@@ -295,7 +295,7 @@ const styles: Record<string, React.CSSProperties> = {
     color: "#FFFFFF",
     width: "38px",
     height: "38px",
-    borderRadius: "6px",
+    borderRadius: "50%",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
