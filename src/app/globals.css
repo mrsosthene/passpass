@@ -3140,3 +3140,40 @@ p {
   margin: 10px 0;
   border-radius: 9999px;
 }
+
+/* ── Hide "Commander" & "Panier" buttons visually (keep functionality) ── */
+
+/* Navbar cart icon button */
+.nav-cart-btn {
+  display: none !important;
+}
+
+/* Hero section "Commander" button */
+.hero-actions .navy-btn-solid {
+  display: none !important;
+}
+
+/* Featured dishes "Commander" + "Ajouter au panier" buttons */
+.featured-actions {
+  display: none !important;
+}
+
+/* FullMenu: desktop hover "Commander" buttons (plates & glasses) */
+.fbx-hover-order-btn {
+  display: none !important;
+}
+
+/* FullMenu: mobile "Commander" buttons */
+.fbx-mobile-order-btn {
+  display: none !important;
+}
+
+/* MenuGrid: "Commander" + "Ajouter" button group */
+.card-body .gold-btn {
+  display: none !important;
+}
+
+/* FloatingContact: "Commander / Réserver" item */
+.floating-contact-item.floating-order-btn {
+  display: none !important;
+}

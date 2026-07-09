@@ -94,7 +94,7 @@ export default function FloatingContact({ onOrderToggle }: FloatingContactProps)
 
           {/* Commander / Réserver */}
           <button
-            className="floating-contact-item"
+            className="floating-contact-item floating-order-btn"
             style={{ width: "100%", textAlign: "left", background: "none", border: "1px solid rgba(255, 255, 255, 0.03)" }}
             onClick={() => {
               setIsOpen(false);
