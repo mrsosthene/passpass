@@ -209,7 +209,7 @@ export default function ContactPage() {
                   </svg>
                   <div>
                     <strong>Téléphone :</strong><br />
-                    <a href="tel:+221772642163">+221 77 264 21 63</a>
+                    <a href="tel:+221773824848">+221 77 382 48 48</a>
                   </div>
                 </div>
 
@@ -220,7 +220,7 @@ export default function ContactPage() {
                   </svg>
                   <div>
                     <strong>Email :</strong><br />
-                    <a href="mailto:contact@passpass-restaurant.com">contact@passpass-restaurant.com</a>
+                    <a href="mailto:Restaurantpasspass44@gmail.com">Restaurantpasspass44@gmail.com</a>
                   </div>
                 </div>
 
@@ -330,7 +330,7 @@ export default function ContactPage() {
             </div>
             <div style={styles.footerContact}>
               <h4 style={styles.contactTitle}>Contact & Commandes</h4>
-              <p style={styles.contactText}>Téléphone : +221 77 000 00 00</p>
+              <p style={styles.contactText}>Téléphone : +221 77 382 48 48</p>
               <p style={styles.contactText}>Dakar, Sénégal</p>
             </div>
           </div>

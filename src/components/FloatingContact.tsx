@@ -42,7 +42,7 @@ export default function FloatingContact({ onOrderToggle }: FloatingContactProps)
         <div className="floating-contact-list">
           {/* WhatsApp */}
           <a
-            href="https://wa.me/221772642163"
+            href="https://wa.me/221773824848"
             target="_blank"
             rel="noopener noreferrer"
             className="floating-contact-item whatsapp"
@@ -69,7 +69,7 @@ export default function FloatingContact({ onOrderToggle }: FloatingContactProps)
 
           {/* Phone Call */}
           <a
-            href="tel:+221772642163"
+            href="tel:+221773824848"
             className="floating-contact-item phone"
             onClick={() => setIsOpen(false)}
           >
@@ -88,7 +88,7 @@ export default function FloatingContact({ onOrderToggle }: FloatingContactProps)
             </svg>
             <div>
               <div style={{ fontWeight: 600 }}>Appeler</div>
-              <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>+221 77 000 00 00</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>+221 77 382 48 48</div>
             </div>
           </a>
 

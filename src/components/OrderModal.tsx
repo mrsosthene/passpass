@@ -45,8 +45,8 @@ export default function OrderModal({ isOpen, cartItems, onClose, onClearCart }: 
     message += `💰 *TOTAL À PAYER :* ${subtotal.toLocaleString("fr-FR")} F CFA\n`;
     message += `_(Frais de livraison à définir selon le secteur)_\n`;
 
-    // 2. Redirect to WhatsApp API (default WhatsApp number is +221 77 264 21 63)
-    const whatsappNumber = "221772642163"; // Pass-Pass WhatsApp phone number
+    // 2. Redirect to WhatsApp API (default WhatsApp number is +221 77 382 48 48)
+    const whatsappNumber = "221773824848"; // Pass-Pass WhatsApp phone number
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     
     window.open(whatsappUrl, "_blank");

@@ -175,7 +175,7 @@ function HomePageContent() {
               </div>
               <div style={styles.footerContact}>
                 <h4 style={styles.contactTitle}>Contact & Commandes</h4>
-                <p style={styles.contactText}>Téléphone : +221 77 264 21 63</p>
+                <p style={styles.contactText}>Téléphone : +221 77 382 48 48</p>
                 <p style={styles.contactText}>Dakar, Sénégal</p>
               </div>
             </div>
