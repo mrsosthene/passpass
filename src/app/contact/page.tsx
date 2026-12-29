@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import CartSidebar, { CartItem } from "@/components/CartSidebar";
 import OrderModal from "@/components/OrderModal";
 
@@ -109,16 +110,7 @@ export default function ContactPage() {
 
   return (
     <>
-      {/* Visual Accents - Left & Right Marble Veins */}
-      <div className="marble-border marble-border-left" />
-      <div className="marble-border marble-border-right" />
-
-      {/* Navigation */}
-      <Navbar
-        cartCount={totalCartCount}
-        onCartToggle={() => setIsCartOpen(!isCartOpen)}
-        onOrderToggle={() => setIsOrderOpen(true)}
-      />
+      <SiteHeader cartCount={totalCartCount} onCartToggle={() => setIsCartOpen(!isCartOpen)} />
 
       {/* Main Content */}
       <main className="contact-page">
@@ -320,26 +312,7 @@ export default function ContactPage() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer style={styles.footer}>
-        <div className="container" style={styles.footerContainer}>
-          <div style={styles.footerTop}>
-            <div style={styles.footerBrand}>
-              <h3 style={styles.brandTitle}>Pass-Pass Restaurant</h3>
-              <p style={styles.brandMotto}>Cuisine sénégalaise authentique, poulet frit croustillant et cocktails frais</p>
-            </div>
-            <div style={styles.footerContact}>
-              <h4 style={styles.contactTitle}>Contact & Commandes</h4>
-              <p style={styles.contactText}>Téléphone : +221 77 382 48 48</p>
-              <p style={styles.contactText}>Dakar, Sénégal</p>
-            </div>
-          </div>
-          <div style={styles.footerBottom}>
-            <p>&copy; {new Date().getFullYear()} Pass-Pass Restaurant. Tous droits réservés.</p>
-            <p style={styles.creditText}>Fait avec ❤️ au Sénégal</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* Interactive Cart Sidebar */}
       <CartSidebar
@@ -361,84 +334,3 @@ export default function ContactPage() {
     </>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  footer: {
-    borderTop: "1px solid rgba(197, 168, 128, 0.12)",
-    padding: "60px 0 30px 0",
-    marginTop: "80px",
-    position: "relative",
-    zIndex: 20,
-    background: "rgba(5, 5, 7, 0.85)",
-    backdropFilter: "blur(6px)",
-  },
-  footerContainer: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "40px",
-  },
-  footerTop: {
-    display: "flex",
-    justifyContent: "space-between",
-    flexWrap: "wrap",
-    gap: "36px",
-  },
-  footerBrand: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-  },
-  brandTitle: {
-    fontSize: "1.6rem",
-    color: "#FFFFFF",
-    textShadow: "0 1px 3px rgba(0, 0, 0, 0.5)",
-  },
-  brandMotto: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.9rem",
-    color: "#FFFFFF",
-    textShadow: "0 1px 2px rgba(0, 0, 0, 0.4)",
-    opacity: 0.8,
-    fontWeight: "300",
-  },
-  footerContact: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-  },
-  contactTitle: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.95rem",
-    textTransform: "uppercase",
-    color: "#FFFFFF",
-    textShadow: "0 1px 3px rgba(0, 0, 0, 0.5)",
-    letterSpacing: "0.05em",
-    marginBottom: "4px",
-  },
-  contactText: {
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.9rem",
-    color: "#FFFFFF",
-    textShadow: "0 1px 2px rgba(0, 0, 0, 0.4)",
-    opacity: 0.8,
-    fontWeight: "300",
-  },
-  footerBottom: {
-    borderTop: "1px solid rgba(255, 255, 255, 0.05)",
-    paddingTop: "24px",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: "12px",
-    fontFamily: "var(--font-sans)",
-    fontSize: "0.8rem",
-    color: "#FFFFFF",
-    textShadow: "0 1px 2px rgba(0, 0, 0, 0.4)",
-    opacity: 0.7,
-  },
-  creditText: {
-    color: "#FFFFFF",
-    opacity: 0.85,
-  },
-};

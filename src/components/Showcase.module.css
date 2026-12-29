@@ -1,0 +1,116 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+  color: #fff1dc;
+}
+
+.background,
+.waves,
+.texture {
+  position: absolute;
+  inset: 0;
+}
+
+.background {
+  z-index: -1;
+}
+
+.texture {
+  background:
+    radial-gradient(60% 55% at 52% 46%, rgba(255, 190, 150, 0.17), transparent),
+    linear-gradient(rgba(0, 0, 0, 0.18), transparent 30%, transparent 65%, rgba(0, 0, 0, 0.3)),
+    url("/background/texture.webp") center / cover;
+}
+
+.section[data-bar] .texture {
+  background: linear-gradient(rgba(0, 0, 0, 0.45), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.45));
+}
+
+.stageArea {
+  position: absolute;
+  inset: 72px 0 0;
+}
+
+/* Noms des catégories en bas, celui en cours surligné (référence vidéo 1) */
+.rail {
+  position: relative;
+  z-index: 14;
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 18px);
+  margin: auto auto 26px;
+  transition: opacity 0.3s;
+}
+
+.railLink {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 10px;
+  color: rgba(255, 241, 220, 0.82);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.railLink[aria-current] {
+  color: #ffd561;
+}
+
+.railLink:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+@media (hover: hover) {
+  .railLink:hover {
+    color: #ffffff;
+  }
+
+  .railLink[aria-current]:hover {
+    color: #ffd561;
+  }
+}
+
+:global(html[data-fiche]) .rail {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-bottom: 36px;
+  }
+
+  .stageArea {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    order: 2;
+  }
+
+  .rail {
+    order: 1;
+    justify-content: safe center;
+    max-width: 100%;
+    margin: 0 0 10px;
+    padding: 0 10px;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .railLink {
+    padding: 0 clamp(5px, 1.9vw, 14px);
+    font-size: 0.86rem;
+  }
+}

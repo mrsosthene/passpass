@@ -6,9 +6,44 @@ interface FloatingContactProps {
   onOrderToggle: () => void;
 }
 
+const KEEP_CLEAR = "[data-keep-clear]";
+
 export default function FloatingContact({ onOrderToggle }: FloatingContactProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isCovering, setIsCovering] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Le bouton s'efface dès qu'il se trouverait par-dessus un prix ou un bouton.
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const own = containerRef.current?.querySelector(".floating-contact-btn")?.getBoundingClientRect();
+      if (!own) return;
+      const margin = 6;
+      const covering = Array.from(document.querySelectorAll<HTMLElement>(KEEP_CLEAR)).some((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.bottom < own.top - margin || r.top > own.bottom + margin) return false;
+        if (r.right < own.left - margin || r.left > own.right + margin) return false;
+        return getComputedStyle(el).visibility !== "hidden";
+      });
+      setIsCovering(covering);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+    };
+  }, []);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -35,7 +70,7 @@ export default function FloatingContact({ onOrderToggle }: FloatingContactProps)
   };
 
   return (
-    <div className="floating-contact-container" ref={containerRef}>
+    <div className={`floating-contact-container ${isCovering && !isOpen ? "is-covering" : ""}`} ref={containerRef}>
       {/* Contact Menu Card */}
       <div className={`floating-contact-menu ${isOpen ? "open" : ""}`}>
         <h3 className="floating-contact-menu-title">Nous contacter</h3>

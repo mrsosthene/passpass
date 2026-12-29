@@ -1,0 +1,327 @@
+.sheet {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  color: #fff1dc;
+}
+
+.sheet button,
+.sheet a,
+.info {
+  pointer-events: auto;
+}
+
+@keyframes in {
+  from { opacity: 0; transform: translate3d(0, 34px, 0); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+.close {
+  position: absolute;
+  top: 24px;
+  right: max(4vw, 24px);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff1dc;
+  color: #2a120b;
+  cursor: pointer;
+  animation: fade 0.4s 0.3s backwards;
+}
+
+.info {
+  position: absolute;
+  top: 50%;
+  left: 56%;
+  width: min(36vw, 560px);
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  translate: 0 -50%;
+}
+
+/* Les informations entrent l'une après l'autre, à 0,07 s d'écart. */
+.info > * {
+  animation: in 0.5s var(--ease) backwards;
+}
+.info > :nth-child(1) { animation-delay: 0.2s; }
+.info > :nth-child(2) { animation-delay: 0.27s; }
+.info > :nth-child(3) { animation-delay: 0.34s; }
+.info > :nth-child(4) { animation-delay: 0.41s; }
+.info > :nth-child(5) { animation-delay: 0.48s; }
+
+.name {
+  font-size: clamp(2rem, 3.6vw, 4rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.price {
+  margin: 16px 0 20px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #ffd561;
+}
+
+.text {
+  max-width: 46ch;
+  line-height: 1.65;
+}
+
+.text ul {
+  margin: 10px 0 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 24px;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.text li {
+  break-inside: avoid;
+  padding: 3px 0;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 26px 0;
+}
+
+.quantity button {
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid rgba(255, 241, 220, 0.6);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: 500 1.4rem/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.quantity button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.quantity output {
+  min-width: 44px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  margin-left: 14px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: #fff1dc;
+  color: #2a120b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cart {
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 0.95rem var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+.thumbs {
+  position: absolute;
+  bottom: 20px;
+  left: max(4vw, 24px);
+  display: flex;
+  gap: 6px;
+  max-width: 48vw;
+  overflow-x: auto;
+  padding: 6px;
+  scrollbar-width: none;
+  pointer-events: auto;
+  animation: fade 0.4s 0.4s backwards;
+}
+
+.thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+}
+
+.number {
+  color: #fff1dc;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.thumb[data-current] .number {
+  color: #ffd561;
+}
+
+.people {
+  align-self: center;
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+.thumb[data-current] {
+  border-color: #ffd561;
+}
+
+.sheet :focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .whatsapp:hover,
+  .close:hover {
+    background: #ffd561;
+  }
+}
+
+.sheet[data-closing] > * {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  pointer-events: none;
+}
+
+/* Écrans bas : tout doit tenir, bouton de commande compris. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .name {
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+  }
+
+  .price {
+    margin: 8px 0 10px;
+  }
+
+  .text ul {
+    margin-top: 4px;
+  }
+
+  .quantity {
+    margin: 14px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .close {
+    top: 16px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .info {
+    top: calc(38svh + 24px);
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: none;
+    padding: 0 20px 190px;
+    translate: none;
+  }
+
+  .name {
+    font-size: clamp(1.7rem, 7.4vw, 3rem);
+  }
+
+  .price {
+    margin: 8px 0 10px;
+    font-size: 1.35rem;
+  }
+
+  .text {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .quantity {
+    margin: 16px 0;
+  }
+
+  /* Bouton de commande fixé en bas */
+  .actions {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 20px max(8px, env(safe-area-inset-bottom));
+    background: var(--sheet-color);
+  }
+
+  .thumbs {
+    right: 0;
+    bottom: 112px;
+    left: 0;
+    max-width: none;
+    padding: 6px 14px;
+    background: var(--sheet-color);
+  }
+
+  .thumb {
+    width: 54px;
+    height: 54px;
+  }
+
+  .thumb img {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info > *,
+  .close,
+  .thumbs {
+    animation: fade 0.2s linear backwards !important;
+  }
+
+  .sheet[data-closing] > * {
+    transform: none;
+  }
+}

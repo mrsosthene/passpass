@@ -1,0 +1,434 @@
+{
+ "tiebou-diene": {
+  "glow": "170 90 37",
+  "gap": 0.003
+ },
+ "yassa-poulet": {
+  "glow": "172 110 62",
+  "gap": 0
+ },
+ "yassa-poisson": {
+  "glow": "187 121 72",
+  "gap": 0
+ },
+ "c-bon": {
+  "glow": "189 133 57",
+  "gap": 0.003
+ },
+ "dakhine": {
+  "glow": "149 97 52",
+  "gap": 0.005
+ },
+ "mborokhe": {
+  "glow": "135 90 42",
+  "gap": 0
+ },
+ "soupe-kandia": {
+  "glow": "175 103 59",
+  "gap": 0.003
+ },
+ "paella": {
+  "glow": "186 116 43",
+  "gap": 0.007
+ },
+ "chicken-pass-4": {
+  "glow": "203 134 47",
+  "gap": 0
+ },
+ "big-pass-pass": {
+  "glow": "196 128 55",
+  "gap": 0
+ },
+ "prestige-big-pass": {
+  "glow": "190 125 60",
+  "gap": 0
+ },
+ "chicken-burger-double": {
+  "glow": "196 119 39",
+  "gap": 0.022
+ },
+ "big-chawarma": {
+  "glow": "192 133 64",
+  "gap": 0.069
+ },
+ "cuisse-poulet": {
+  "glow": "182 118 48",
+  "gap": 0
+ },
+ "aile-poulet": {
+  "glow": "196 122 43",
+  "gap": 0.106
+ },
+ "dos-poulet": {
+  "glow": "173 110 45",
+  "gap": 0.052
+ },
+ "pizza-reine": {
+  "glow": "195 99 41",
+  "gap": 0.007
+ },
+ "pizza-fruits-de-mer": {
+  "glow": "198 113 48",
+  "gap": 0.012
+ },
+ "pizza-exotique-poulet": {
+  "glow": "169 108 49",
+  "gap": 0.015
+ },
+ "pizza-margherita": {
+  "glow": "208 98 37",
+  "gap": 0
+ },
+ "pizza-orientale": {
+  "glow": "200 112 61",
+  "gap": 0.008
+ },
+ "salade-cesar": {
+  "glow": "170 125 57",
+  "gap": 0.011
+ },
+ "salade-nicoise": {
+  "glow": "179 133 52",
+  "gap": 0
+ },
+ "salade-composee": {
+  "glow": "201 111 35",
+  "gap": 0.005
+ },
+ "salade-vegetarienne": {
+  "glow": "199 134 43",
+  "gap": 0.006
+ },
+ "salade-vegetale": {
+  "glow": "199 134 43",
+  "gap": 0.006
+ },
+ "salade-mixe": {
+  "glow": "169 139 41",
+  "gap": 0.007
+ },
+ "salade-exotique-crevette": {
+  "glow": "195 116 35",
+  "gap": 0.004
+ },
+ "salade-cocktail-mer": {
+  "glow": "190 108 40",
+  "gap": 0.006
+ },
+ "salade-pecheurs": {
+  "glow": "141 123 47",
+  "gap": 0.007
+ },
+ "brunch-solo": {
+  "glow": "184 121 49",
+  "gap": 0.032
+ },
+ "brunch-duo": {
+  "glow": "189 131 51",
+  "gap": 0
+ },
+ "brunch-trio": {
+  "glow": "191 126 50",
+  "gap": 0.032
+ },
+ "citron-presse": {
+  "glow": "139 159 57",
+  "gap": 0
+ },
+ "jus-orange": {
+  "glow": "232 163 20",
+  "gap": 0
+ },
+ "jus-pamplemousse": {
+  "glow": "228 104 81",
+  "gap": 0
+ },
+ "diablo-menthe": {
+  "glow": "171 201 46",
+  "gap": 0
+ },
+ "mojito-classique": {
+  "glow": "223 149 36",
+  "gap": 0
+ },
+ "mojito-passion": {
+  "glow": "158 181 13",
+  "gap": 0
+ },
+ "mojito-pasteque": {
+  "glow": "190 39 24",
+  "gap": 0
+ },
+ "mojito-kiwi": {
+  "glow": "144 168 59",
+  "gap": 0
+ },
+ "diablo-fraise": {
+  "glow": "182 32 41",
+  "gap": 0
+ },
+ "diablo-mangue": {
+  "glow": "214 137 22",
+  "gap": 0
+ },
+ "orange-ananas": {
+  "glow": "251 130 11",
+  "gap": 0
+ },
+ "cocktail-ananas": {
+  "glow": "241 172 34",
+  "gap": 0
+ },
+ "pasteque-citron": {
+  "glow": "212 71 51",
+  "gap": 0
+ },
+ "orange-clem-ananas": {
+  "glow": "240 170 50",
+  "gap": 0
+ },
+ "menthe-au-lait": {
+  "glow": "148 148 121",
+  "gap": 0
+ },
+ "passion-orange": {
+  "glow": "229 150 24",
+  "gap": 0
+ },
+ "madd-passion": {
+  "glow": "165 85 23",
+  "gap": 0
+ },
+ "shake-choc-cafe": {
+  "glow": "126 87 64",
+  "gap": 0
+ },
+ "shake-choc-banane": {
+  "glow": "114 80 60",
+  "gap": 0
+ },
+ "shake-corossol-banane": {
+  "glow": "216 163 79",
+  "gap": 0
+ },
+ "shake-vanille-banane": {
+  "glow": "189 162 83",
+  "gap": 0
+ },
+ "shake-fraise": {
+  "glow": "187 81 84",
+  "gap": 0
+ },
+ "shake-vanille-cookie": {
+  "glow": "177 156 137",
+  "gap": 0
+ },
+ "shake-oreo-choc-banane": {
+  "glow": "142 110 89",
+  "gap": 0
+ },
+ "shake-exotique-coco": {
+  "glow": "140 147 65",
+  "gap": 0
+ },
+ "smoothie-coco": {
+  "glow": "134 148 67",
+  "gap": 0
+ },
+ "smoothie-fraise-mangue-banane": {
+  "glow": "202 112 96",
+  "gap": 0
+ },
+ "smoothie-ananas-mangue-papaye": {
+  "glow": "223 129 22",
+  "gap": 0
+ },
+ "smoothie-mangue-banane-orange-ananas": {
+  "glow": "219 167 21",
+  "gap": 0
+ },
+ "smoothie-mangue-melon": {
+  "glow": "183 138 63",
+  "gap": 0
+ },
+ "smoothie-bouye-corossol": {
+  "glow": "202 182 153",
+  "gap": 0
+ },
+ "smoothie-mangue-corossol": {
+  "glow": "203 140 44",
+  "gap": 0
+ },
+ "smoothie-ananas-banane": {
+  "glow": "225 149 24",
+  "gap": 0
+ },
+ "smoothie-melon-orange": {
+  "glow": "198 116 24",
+  "gap": 0
+ },
+ "smoothie-melon-passion": {
+  "glow": "193 135 19",
+  "gap": 0
+ },
+ "smoothie-coco-raisin-banane": {
+  "glow": "172 149 108",
+  "gap": 0
+ },
+ "smoothie-banane-pommes": {
+  "glow": "170 166 104",
+  "gap": 0
+ },
+ "smoothie-kiwi-orange": {
+  "glow": "225 182 47",
+  "gap": 0
+ },
+ "smoothie-fraise-kiwi": {
+  "glow": "183 79 48",
+  "gap": 0
+ },
+ "detox-carotte-citron-gingembre": {
+  "glow": "225 101 19",
+  "gap": 0
+ },
+ "detox-jus-carottes": {
+  "glow": "230 124 49",
+  "gap": 0.072
+ },
+ "detox-moringa-gingembre-citron": {
+  "glow": "162 165 66",
+  "gap": 0
+ },
+ "detox-concombre-epinard-menthe": {
+  "glow": "139 157 52",
+  "gap": 0
+ },
+ "detox-jus-concombre": {
+  "glow": "125 153 32",
+  "gap": 0
+ },
+ "detox-tomate-citron": {
+  "glow": "230 73 28",
+  "gap": 0.093
+ },
+ "detox-passion-orange-citron": {
+  "glow": "221 129 20",
+  "gap": 0
+ },
+ "detox-amande-miel-datte": {
+  "glow": "144 115 78",
+  "gap": 0
+ },
+ "detox-souchet-datte": {
+  "glow": "152 132 118",
+  "gap": 0
+ },
+ "bissap-rouge": {
+  "glow": "197 101 44",
+  "gap": 0
+ },
+ "bissap-blanc-ananas": {
+  "glow": "196 115 20",
+  "gap": 0
+ },
+ "bouye": {
+  "glow": "214 168 100",
+  "gap": 0
+ },
+ "ditakh": {
+  "glow": "183 177 18",
+  "gap": 0
+ },
+ "madd-jus": {
+  "glow": "191 108 24",
+  "gap": 0.024
+ },
+ "sirop-classique": {
+  "glow": "235 127 126",
+  "gap": 0
+ },
+ "sirop-gingembre-citron": {
+  "glow": "223 226 226",
+  "gap": 0
+ },
+ "sirop-fraise-lait": {
+  "glow": "253 66 72",
+  "gap": 0
+ },
+ "sirop-menthe-lait": {
+  "glow": "163 191 81",
+  "gap": 0
+ },
+ "sirop-passion-lait": {
+  "glow": "179 169 145",
+  "gap": 0
+ },
+ "sirop-framboise-lait": {
+  "glow": "123 31 37",
+  "gap": 0
+ },
+ "sirop-grenadine-lait": {
+  "glow": "198 140 133",
+  "gap": 0
+ },
+ "sirop-orange-ananas": {
+  "glow": "242 138 23",
+  "gap": 0
+ },
+ "expresso-glace": {
+  "glow": "168 119 69",
+  "gap": 0.058
+ },
+ "expresso-tonic": {
+  "glow": "190 140 87",
+  "gap": 0
+ },
+ "expresso-coca": {
+  "glow": "172 81 26",
+  "gap": 0
+ },
+ "expresso-lait-glace": {
+  "glow": "164 119 78",
+  "gap": 0
+ },
+ "expresso-caramel": {
+  "glow": "190 127 61",
+  "gap": 0
+ },
+ "expresso-pistache": {
+  "glow": "153 140 86",
+  "gap": 0
+ },
+ "expresso-menthe": {
+  "glow": "170 146 70",
+  "gap": 0
+ },
+ "expresso-agrume": {
+  "glow": "217 159 13",
+  "gap": 0
+ },
+ "cafe-court": {
+  "glow": "155 111 65",
+  "gap": 0.123
+ },
+ "cafe-long": {
+  "glow": "208 155 86",
+  "gap": 0
+ },
+ "cafe-lait": {
+  "glow": "152 105 78",
+  "gap": 0.029
+ },
+ "the-vert": {
+  "glow": "116 135 39",
+  "gap": 0
+ },
+ "chocolat-chaud": {
+  "glow": "143 99 74",
+  "gap": 0
+ },
+ "ataya": {
+  "glow": "105 93 38",
+  "gap": 0
+ }
+}

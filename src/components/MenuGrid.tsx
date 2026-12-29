@@ -173,7 +173,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "0.85rem",
     textTransform: "uppercase",
     letterSpacing: "0.15em",
-    color: "#083E5B",
+    color: "#4a0d1f",
     opacity: 0.8,
     fontWeight: "500",
     marginTop: "8px",
@@ -181,13 +181,13 @@ const styles: Record<string, React.CSSProperties> = {
   },
   secTitle: {
     fontSize: "3.2rem",
-    color: "#083E5B",
+    color: "#4a0d1f",
     lineHeight: "1.1",
   },
   titleDivider: {
     width: "60px",
     height: "2px",
-    background: "#083E5B",
+    background: "#4a0d1f",
     margin: "16px auto 0 auto",
   },
   scrollContainer: {

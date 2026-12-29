@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { isDrinkTab } from "@/data/categories";
 
 interface NavbarProps {
   cartCount: number;
@@ -44,7 +45,8 @@ export default function Navbar({
     setIsMobileMenuOpen(false);
     if (pathname === "/") {
       if (targetTab) {
-        router.push(`/?tab=${targetTab}`);
+        router.push(`/?tab=${targetTab}`, { scroll: false });
+        document.getElementById(targetTab === "boissons" ? "bar" : "menu")?.scrollIntoView({ behavior: "smooth" });
       } else if (label === "ACCUEIL") {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -59,6 +61,17 @@ export default function Navbar({
     }
   };
 
+  // Ouvre le panier s'il contient quelque chose, sinon ramène au menu.
+  const handleOrderClick = () => {
+    if (cartCount > 0) {
+      onCartToggle();
+    } else if (pathname === "/") {
+      document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push("/");
+    }
+  };
+
   const handleMobileContactClick = () => {
     setIsMobileMenuOpen(false);
     router.push("/contact");
@@ -68,7 +81,7 @@ export default function Navbar({
     ...styles.header,
     top: isScrolled ? "10px" : "16px",
     height: isScrolled ? "54px" : "64px",
-    background: isScrolled ? "rgba(8, 18, 36, 0.95)" : "rgba(10, 22, 44, 0.88)",
+    background: isScrolled ? "rgba(29, 12, 7, 0.95)" : "rgba(29, 12, 7, 0.88)",
     boxShadow: isScrolled ? "0 12px 35px rgba(0, 0, 0, 0.35)" : "0 4px 20px rgba(0, 0, 0, 0.15)",
     borderColor: isScrolled ? "rgba(255, 255, 255, 0.2)" : "rgba(255, 255, 255, 0.12)",
   };
@@ -85,7 +98,7 @@ export default function Navbar({
           }
         }}>
           <img
-            src="/logo/logo.png"
+            src="/logo/logo.webp"
             alt="Pass-Pass Restaurant Logo"
             className="nav-logo-img"
           />
@@ -109,7 +122,7 @@ export default function Navbar({
               ((label === "MENU" && activeTab === "plats-senegalais") ||
                 (label === "PIZZAS" && activeTab === "pizzas") ||
                 (label === "FAST FOOD" && activeTab === "fast-food") ||
-                (label === "BOISSONS" && activeTab === "boissons"));
+                (label === "BOISSONS" && isDrinkTab(activeTab ?? null)));
 
             return (
               <span
@@ -138,8 +151,8 @@ export default function Navbar({
             {cartCount > 0 && <span style={styles.cartBadge}>{cartCount}</span>}
           </button>
 
-          <button className="gold-btn gold-btn-solid desktop-book-btn" style={styles.bookBtn} onClick={() => router.push("/contact")}>
-            Contactez-nous
+          <button className="gold-btn gold-btn-solid desktop-book-btn" style={styles.bookBtn} onClick={handleOrderClick}>
+            Commander
           </button>
 
           {/* Hamburger Icon Toggle Button (Mobile Only) */}
@@ -181,7 +194,7 @@ export default function Navbar({
               ((label === "MENU" && activeTab === "plats-senegalais") ||
                 (label === "PIZZAS" && activeTab === "pizzas") ||
                 (label === "FAST FOOD" && activeTab === "fast-food") ||
-                (label === "BOISSONS" && activeTab === "boissons"));
+                (label === "BOISSONS" && isDrinkTab(activeTab ?? null)));
 
             return (
               <span
@@ -221,7 +234,7 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: "center",
     borderRadius: "9999px",
     border: "1px solid rgba(255, 255, 255, 0.08)",
-    background: "rgba(10, 22, 44, 0.25)",
+    background: "rgba(29, 12, 7, 0.25)",
     backdropFilter: "blur(16px)",
     WebkitBackdropFilter: "blur(16px)",
     boxShadow: "0 4px 20px rgba(0, 0, 0, 0.15)",

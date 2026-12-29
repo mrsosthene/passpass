@@ -1,0 +1,171 @@
+/* La table de brunch. Les places viennent de src/data/brunchTable.json */
+.root {
+  --t: min(46vw, (100svh - 200px) * 1.149);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.table {
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 52%;
+  width: var(--t);
+  aspect-ratio: 1000 / 870;
+  margin: calc(var(--t) * -0.435) 0 0 calc(var(--t) * -0.5);
+  padding: 0;
+  border: 0;
+  background: none;
+  container-type: inline-size;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.7s var(--ease);
+}
+
+.table:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+.dish {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform 0.8s var(--ease) calc(var(--i) * 22ms), opacity 0.3s linear calc(var(--i) * 22ms);
+}
+
+.dish[data-hidden] {
+  opacity: 0;
+}
+
+.dish img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Changement de catégorie : les assiettes entrent et sortent l'une après l'autre. */
+.root[data-enter] .dish img {
+  animation: enter 0.7s var(--ease) calc(var(--i) * 35ms) backwards;
+}
+
+.root[data-exiting] .dish img {
+  animation: exit 0.45s ease-in calc(var(--i) * 20ms) forwards;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(70vw, -12vw, 0);
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: 0;
+    transform: translate3d(-90vw, 12vw, 0);
+  }
+}
+
+.people {
+  margin-bottom: 18px;
+}
+
+.question {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.choices {
+  position: relative;
+  display: inline-flex;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 241, 220, 0.6);
+  pointer-events: auto;
+}
+
+.choices button {
+  position: relative;
+  width: 64px;
+  height: 50px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #fff1dc;
+  font: 700 1.15rem var(--font-sans);
+  cursor: pointer;
+  transition: color 0.25s linear;
+}
+
+.choices button[aria-pressed="true"] {
+  color: #2a120b;
+}
+
+.choices button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 50px;
+  border-radius: 999px;
+  background: #ffd561;
+  transition: transform 0.5s var(--ease);
+}
+
+@media (max-width: 900px) {
+  .root {
+    --t: min(96vw, 50svh, 620px);
+  }
+
+  .stage {
+    position: relative;
+    inset: auto;
+    height: calc(var(--t) * 0.87 + 24px);
+  }
+
+  .table {
+    top: 50%;
+    left: 50%;
+  }
+
+  .people {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 34rem;
+  }
+
+  .question {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table,
+  .pill {
+    transition: none;
+  }
+
+  .dish {
+    transition: opacity 0.2s linear;
+  }
+
+  .root .dish img {
+    animation: none !important;
+  }
+}

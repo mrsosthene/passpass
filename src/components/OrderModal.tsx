@@ -83,7 +83,7 @@ export default function OrderModal({ isOpen, cartItems, onClose, onClearCart }: 
         }
         .order-modal-card {
           animation: orderScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-          background: #0c0c0e;
+          background: #1d0c07;
           border-radius: 24px;
           border: 1px solid var(--gold-border);
           box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
@@ -113,7 +113,7 @@ export default function OrderModal({ isOpen, cartItems, onClose, onClearCart }: 
         .order-input:focus {
           border-color: var(--gold-bright);
           background: rgba(255, 255, 255, 0.04);
-          box-shadow: 0 0 10px rgba(94, 196, 226, 0.15);
+          box-shadow: 0 0 10px rgba(229, 181, 103, 0.15);
         }
         
         .order-textarea {
@@ -263,7 +263,7 @@ const styles: Record<string, React.CSSProperties> = {
     bottom: 0,
     left: 0,
     right: 0,
-    background: "rgba(0, 0, 0, 0.82)",
+    background: "rgba(29, 12, 7, 0.8)",
     backdropFilter: "blur(8px)",
     WebkitBackdropFilter: "blur(8px)",
     zIndex: 250,
@@ -342,7 +342,7 @@ const styles: Record<string, React.CSSProperties> = {
     textTransform: "uppercase",
     letterSpacing: "0.05em",
     transition: "all 0.2s",
-    boxShadow: "0 4px 15px rgba(94, 196, 226, 0.2)",
+    boxShadow: "0 4px 15px rgba(229, 181, 103, 0.2)",
     textAlign: "center",
   },
   successContainer: {

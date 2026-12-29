@@ -1,0 +1,396 @@
+/* Page d'entrée au défilement. Les mouvements sont calculés dans Intro.tsx */
+.intro {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Diamètre de l'assiette : tout le reste s'y accorde. */
+  --p: min(80vw, 560px, (100svh - 170px) / 1.72);
+  --cy: calc((100svh - 142px) / 2 + var(--p) * 0.03);
+  color: #fff1dc;
+  background: #7e1433;
+}
+
+.scene {
+  position: relative;
+  height: 380vh;
+  height: 380lvh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 50% 45%, rgba(255, 150, 140, 0.24), transparent),
+    linear-gradient(transparent 70%, #7e1433),
+    url("/background/texture.webp") center / cover;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-bottom-left-radius: 18px;
+  background: #1d0c07;
+  color: #fff1dc;
+  font: 600 0.92rem var(--font-sans);
+  cursor: pointer;
+}
+
+.brand > span {
+  position: absolute;
+  right: 0;
+  left: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.welcome,
+.restaurant {
+  font-size: calc(var(--p) * 0.115);
+  line-height: 1;
+}
+
+.welcome {
+  top: calc(var(--cy) - var(--p) * 0.87);
+  animation: rise 0.9s var(--ease) 0.1s backwards;
+}
+
+.restaurant {
+  top: calc(var(--cy) + var(--p) * 0.7);
+  animation: rise 0.9s var(--ease) 0.4s backwards;
+}
+
+.word {
+  --size: calc(var(--p) * 0.47);
+  height: 1em;
+  font: 900 var(--size) / 1 "Anton", Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.wordTop {
+  top: calc(var(--cy) - var(--p) * 0.75);
+  animation: rise 0.9s var(--ease) 0.2s backwards;
+}
+
+.wordBottom {
+  --size: calc(var(--p) * 0.58);
+  top: calc(var(--cy) + var(--p) * 0.09);
+  animation: rise 0.9s var(--ease) 0.3s backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+}
+
+.plate,
+.still,
+.shadow {
+  position: absolute;
+  top: calc(var(--cy) - var(--p) / 2);
+  left: calc(50% - var(--p) / 2);
+  width: var(--p);
+  height: var(--p);
+}
+
+.shadow {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20, 4, 4, 0.65) 72%, rgba(20, 4, 4, 0.25) 90%, transparent);
+  transform: translate3d(0, 6%, 0) scale(1.1);
+}
+
+.plate {
+  will-change: transform;
+}
+
+.plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Affiché le temps que le canevas prenne le relais. */
+.still {
+  transform: scale(1.04) rotate(-9.2deg);
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 14px rgba(20, 4, 4, 0.5));
+  will-change: transform;
+}
+
+.low {
+  position: absolute;
+  top: calc(100svh - 128px);
+  right: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Une indication, pas un bouton : du texte et un fil où la lumière descend. */
+.cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: #fff1dc;
+  font: 500 1.02rem / 1.3 var(--font-sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.cue:focus-visible,
+.skip:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.thread {
+  position: relative;
+  width: 3px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 241, 220, 0.28);
+}
+
+.thread::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(transparent, #fff1dc 70%);
+  animation: flow 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes flow {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+
+  75%,
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.infos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px clamp(18px, 5vw, 76px);
+  text-align: center;
+}
+
+.infos dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.infos dd {
+  font-size: 0.75rem;
+}
+
+/* Textes décalés, texte courbe en filigrane, plat qui remonte plus lentement. */
+.story {
+  position: relative;
+  height: 135vh;
+  overflow: hidden;
+  overflow: clip;
+  background: linear-gradient(#7e1433, transparent 20%, transparent 80%, #7e1433), url("/background/texture.webp") center / cover;
+}
+
+.curve {
+  position: absolute;
+  top: 38vh;
+  left: 50%;
+  width: max(100%, 1100px);
+  translate: -50% 0;
+  overflow: visible;
+}
+
+.curve text {
+  fill: rgba(40, 0, 14, 0.42);
+  font: 900 104px "Anton", Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.left,
+.right {
+  position: absolute;
+  z-index: 2;
+  width: min(38vw, 560px);
+}
+
+.left {
+  top: 12vh;
+  left: max(6vw, 32px);
+}
+
+.right {
+  top: 56vh;
+  right: max(6vw, 32px);
+  text-align: right;
+}
+
+.story h2 {
+  font-size: clamp(2.3rem, 5vw, 5.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.story p {
+  margin-top: 18px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.right p {
+  margin-left: auto;
+  max-width: 30ch;
+}
+
+.dish {
+  position: absolute;
+  bottom: 6vh;
+  left: 9vw;
+  width: min(38vw, 64vh);
+  aspect-ratio: 1;
+  object-fit: contain;
+  will-change: transform;
+}
+
+:global(html[data-accueil]) :global(.floating-contact-container) {
+  visibility: hidden;
+}
+
+@media (max-width: 900px) {
+  .skip {
+    min-height: 46px;
+    padding: 0 16px;
+    border-bottom-left-radius: 14px;
+    font-size: 0.82rem;
+  }
+
+  .intro {
+    --cy: calc((100svh - 120px) / 2 + var(--p) * 0.03);
+    --p: min(80vw, 560px, (100svh - 222px) / 1.72);
+  }
+
+  .scene {
+    height: 330vh;
+    height: 330lvh;
+  }
+
+  .word {
+    --size: calc(var(--p) * 0.42);
+  }
+
+  .wordBottom {
+    --size: calc(var(--p) * 0.5);
+    top: calc(var(--cy) + var(--p) * 0.17);
+  }
+
+  .infos {
+    max-width: 300px;
+    gap: 4px 18px;
+  }
+
+  .infos dt,
+  .infos dd {
+    font-size: 0.7rem;
+  }
+
+  .low {
+    top: calc(100svh - 150px);
+  }
+
+  .cue {
+    gap: 7px;
+    font-size: min(0.95rem, 4vw);
+    white-space: nowrap;
+  }
+
+  .story {
+    height: 116vh;
+  }
+
+  .left,
+  .right {
+    width: 78vw;
+  }
+
+  .left {
+    top: 8vh;
+    left: 20px;
+  }
+
+  .right {
+    top: 42vh;
+    right: 20px;
+  }
+
+  .story h2 {
+    font-size: clamp(2.2rem, 11vw, 4.4rem);
+  }
+
+  .curve {
+    top: 30vh;
+  }
+
+  .dish {
+    left: 50%;
+    translate: -50% 0;
+    width: min(70vw, 40vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+  }
+
+  .paper,
+  .still {
+    display: none;
+  }
+
+  .brand > span,
+  .thread::after {
+    animation: none;
+  }
+}

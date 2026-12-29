@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { menuData } from "@/data/menu";
 
 export interface CartItem {
   id: string;
@@ -33,19 +34,7 @@ export default function CartSidebar({
 
   if (!isOpen) return null;
 
-  // Function to guess the category for items in the cart
-  const getItemCategory = (id: string) => {
-    if (id.includes("pizza")) return "PIZZA ARTISANALE";
-    if (id.includes("burger") || id.includes("chicken") || id.includes("chawarma") || id.includes("poulet")) return "FAST FOOD";
-    if (id.includes("salade")) return "SALADE GOURMANDE";
-    if (id.includes("brunch")) return "BRUNCH SPÉCIAL";
-    if (id.includes("mojito") || id.includes("cocktail") || id.includes("jus") || id.includes("orange") || id.includes("citron")) return "COCKTAIL";
-    if (id.includes("shake")) return "MILK-SHAKE";
-    if (id.includes("smoothie")) return "SMOOTHIE";
-    if (id.includes("detox")) return "JUS DETOX";
-    if (id.includes("ataya") || id.includes("cafe") || id.includes("the")) return "BOISSON CHAUDE";
-    return "SPÉCIALITÉ";
-  };
+  const getItemCategory = (id: string) => menuData.find((c) => c.items.some((i) => i.id === id))?.name;
 
   return (
     <div style={styles.overlay} className="cart-modal-overlay" onClick={onClose}>
@@ -64,7 +53,7 @@ export default function CartSidebar({
         }
         .cart-modal-card {
           animation: cartScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-          background: #0c0c0e;
+          background: #1d0c07;
           border-radius: 24px;
           border: 1px solid var(--gold-border);
           box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
@@ -109,6 +98,10 @@ export default function CartSidebar({
           }
           .cart-checkout-btn {
             width: 100% !important;
+          }
+          /* La quantité figure déjà entre les boutons - et + */
+          .cart-qty-summary {
+            display: none !important;
           }
         }
       ` }} />
@@ -236,7 +229,7 @@ export default function CartSidebar({
                   </div>
 
                   {/* Right: Quantity summary (matching mockup) */}
-                  <div style={styles.qtySummary}>
+                  <div style={styles.qtySummary} className="cart-qty-summary">
                     <span style={styles.qtyLabel}>QUANTITÉ</span>
                     <span style={styles.qtyCount}>{item.quantity}</span>
                   </div>
@@ -280,7 +273,7 @@ const styles: Record<string, React.CSSProperties> = {
     bottom: 0,
     left: 0,
     right: 0,
-    background: "rgba(0, 0, 0, 0.82)",
+    background: "rgba(29, 12, 7, 0.8)",
     backdropFilter: "blur(8px)",
     WebkitBackdropFilter: "blur(8px)",
     zIndex: 200,
@@ -293,7 +286,7 @@ const styles: Record<string, React.CSSProperties> = {
     position: "absolute",
     top: "20px",
     right: "20px",
-    background: "rgba(10, 10, 12, 0.6)",
+    background: "#1d0c07",
     border: "1px solid rgba(255,255,255,0.12)",
     color: "#fff",
     borderRadius: "50%",
@@ -540,6 +533,6 @@ const styles: Record<string, React.CSSProperties> = {
     textTransform: "uppercase",
     letterSpacing: "0.05em",
     transition: "all 0.2s",
-    boxShadow: "0 4px 15px rgba(94, 196, 226, 0.15)",
+    boxShadow: "0 4px 15px rgba(229, 181, 103, 0.15)",
   },
 };

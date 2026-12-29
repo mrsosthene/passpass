@@ -1,0 +1,294 @@
+{
+ "ratios": {
+  "plat": 0.9482,
+  "salade": 0.9489,
+  "thiakry": 0.969,
+  "fruits": 0.9675,
+  "crepes": 0.9377,
+  "cafe": 0.9533,
+  "pancakes": 0.9553,
+  "yaourt": 0.9824,
+  "jus": 1.2677,
+  "eau": 1.7485
+ },
+ "tables": {
+  "brunch-solo": [
+   {
+    "key": "plat-1",
+    "type": "plat",
+    "x": -1.97,
+    "y": 1.11,
+    "rot": 0,
+    "size": 45.5
+   },
+   {
+    "key": "salade-1",
+    "type": "salade",
+    "x": -35.87,
+    "y": -6.47,
+    "rot": 0,
+    "size": 33.16
+   },
+   {
+    "key": "thiakry-1",
+    "type": "thiakry",
+    "x": -29.47,
+    "y": 20.33,
+    "rot": 0,
+    "size": 30.43
+   },
+   {
+    "key": "yaourt-1",
+    "type": "yaourt",
+    "x": -9.4,
+    "y": 29.32,
+    "rot": 0,
+    "size": 21.38
+   },
+   {
+    "key": "fruits-1",
+    "type": "fruits",
+    "x": 11.84,
+    "y": 30.92,
+    "rot": 0,
+    "size": 29.02
+   },
+   {
+    "key": "crepes-1",
+    "type": "crepes",
+    "x": 28.39,
+    "y": 12.71,
+    "rot": 0,
+    "size": 28.73
+   },
+   {
+    "key": "pancakes-1",
+    "type": "pancakes",
+    "x": 35.59,
+    "y": -13.13,
+    "rot": 0,
+    "size": 33.73
+   },
+   {
+    "key": "jus-1",
+    "type": "jus",
+    "x": 14.25,
+    "y": -27.75,
+    "rot": 0,
+    "size": 23.93
+   },
+   {
+    "key": "eau-1",
+    "type": "eau",
+    "x": -0.74,
+    "y": -31.2,
+    "rot": 0,
+    "size": 15.73
+   },
+   {
+    "key": "cafe-1",
+    "type": "cafe",
+    "x": -18.79,
+    "y": -26.57,
+    "rot": 0,
+    "size": 28.26
+   }
+  ],
+  "brunch-duo": [
+   {
+    "key": "plat-1",
+    "type": "plat",
+    "x": -22.87,
+    "y": 7.78,
+    "rot": 0,
+    "size": 37.26
+   },
+   {
+    "key": "plat-2",
+    "type": "plat",
+    "x": 8.38,
+    "y": -3.92,
+    "rot": 150,
+    "size": 37.26
+   },
+   {
+    "key": "salade-1",
+    "type": "salade",
+    "x": -36.08,
+    "y": -17.41,
+    "rot": 0,
+    "size": 27.15
+   },
+   {
+    "key": "thiakry-1",
+    "type": "thiakry",
+    "x": -32.73,
+    "y": 33.43,
+    "rot": 0,
+    "size": 24.92
+   },
+   {
+    "key": "yaourt-1",
+    "type": "yaourt",
+    "x": -14.98,
+    "y": 30.34,
+    "rot": 0,
+    "size": 17.51
+   },
+   {
+    "key": "fruits-1",
+    "type": "fruits",
+    "x": 0.16,
+    "y": 21.69,
+    "rot": 0,
+    "size": 23.76
+   },
+   {
+    "key": "crepes-1",
+    "type": "crepes",
+    "x": 20.23,
+    "y": 19.9,
+    "rot": 0,
+    "size": 23.53
+   },
+   {
+    "key": "pancakes-1",
+    "type": "pancakes",
+    "x": 35.85,
+    "y": 4.45,
+    "rot": 0,
+    "size": 27.62
+   },
+   {
+    "key": "jus-1",
+    "type": "jus",
+    "x": 30.16,
+    "y": -17.68,
+    "rot": 0,
+    "size": 19.59
+   },
+   {
+    "key": "eau-1",
+    "type": "eau",
+    "x": 17.09,
+    "y": -31.47,
+    "rot": 0,
+    "size": 16.75
+   },
+   {
+    "key": "cafe-1",
+    "type": "cafe",
+    "x": 1.08,
+    "y": -29.42,
+    "rot": 0,
+    "size": 23.14
+   },
+   {
+    "key": "cafe-2",
+    "type": "cafe",
+    "x": -14.48,
+    "y": -17.38,
+    "rot": -40,
+    "size": 23.14
+   }
+  ],
+  "brunch-trio": [
+   {
+    "key": "plat-1",
+    "type": "plat",
+    "x": -32.78,
+    "y": 6.55,
+    "rot": 0,
+    "size": 37.33
+   },
+   {
+    "key": "plat-2",
+    "type": "plat",
+    "x": -2.87,
+    "y": -8.37,
+    "rot": 150,
+    "size": 37.33
+   },
+   {
+    "key": "plat-3",
+    "type": "plat",
+    "x": 18.11,
+    "y": 17.65,
+    "rot": -75,
+    "size": 37.33
+   },
+   {
+    "key": "thiakry-1",
+    "type": "thiakry",
+    "x": -39.53,
+    "y": 33.24,
+    "rot": 0,
+    "size": 24.96
+   },
+   {
+    "key": "yaourt-1",
+    "type": "yaourt",
+    "x": -22.25,
+    "y": 28.05,
+    "rot": 0,
+    "size": 17.54
+   },
+   {
+    "key": "crepes-1",
+    "type": "crepes",
+    "x": -8.55,
+    "y": 17.68,
+    "rot": 0,
+    "size": 23.57
+   },
+   {
+    "key": "pancakes-1",
+    "type": "pancakes",
+    "x": 38.18,
+    "y": -2.96,
+    "rot": 0,
+    "size": 27.67
+   },
+   {
+    "key": "jus-1",
+    "type": "jus",
+    "x": 33.07,
+    "y": -25.31,
+    "rot": 0,
+    "size": 19.63
+   },
+   {
+    "key": "eau-1",
+    "type": "eau",
+    "x": 19.95,
+    "y": -11.59,
+    "rot": 0,
+    "size": 16.78
+   },
+   {
+    "key": "cafe-1",
+    "type": "cafe",
+    "x": 10.76,
+    "y": -31.17,
+    "rot": 0,
+    "size": 23.18
+   },
+   {
+    "key": "cafe-2",
+    "type": "cafe",
+    "x": -8.7,
+    "y": -34.29,
+    "rot": -40,
+    "size": 23.18
+   },
+   {
+    "key": "cafe-3",
+    "type": "cafe",
+    "x": -27.05,
+    "y": -19.39,
+    "rot": 35,
+    "size": 23.18
+   }
+  ]
+ }
+}

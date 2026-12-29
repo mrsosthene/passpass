@@ -1,0 +1,197 @@
+.header {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 0;
+}
+
+/* Toujours au même endroit, de l'accueil au pied de page. */
+.toggle {
+  position: fixed;
+  z-index: 52;
+  top: 22px;
+  left: calc(max(4vw, 32px) - 11px);
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #1d0c07;
+  cursor: pointer;
+}
+
+.toggle span {
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #fff1dc;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(5.25px) rotate(45deg);
+}
+
+.toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-5.25px) rotate(-45deg);
+}
+
+.order {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 30px;
+  border: 0;
+  border-bottom-left-radius: 20px;
+  background: #1d0c07;
+  color: #fff1dc;
+  font: 600 0.95rem var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5vh;
+  padding: 90px max(8vw, 28px) 40px;
+  overflow-y: auto;
+  background: #1d0c07;
+  clip-path: circle(0 at 52px 46px);
+  visibility: hidden;
+  transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s;
+}
+
+.menu[data-open] {
+  clip-path: circle(150vmax at 52px 46px);
+  visibility: visible;
+}
+
+/* Le bouton doit rester au-dessus du menu ouvert. */
+.header:has(.toggle[aria-expanded="true"]) {
+  z-index: 55;
+}
+
+.header:has(.toggle[aria-expanded="true"]) .order {
+  visibility: hidden;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.links a {
+  color: #fff1dc;
+  font-size: clamp(2.3rem, min(7vw, 10.5svh), 6rem);
+  line-height: 1.12;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.plate {
+  position: absolute;
+  top: 50%;
+  right: -9vw;
+  width: min(50vw, 92vh);
+  translate: 0 -50%;
+  rotate: 120deg;
+  transition: rotate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.menu[data-open] .plate {
+  rotate: 0deg;
+}
+
+.links,
+.contact {
+  position: relative;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+}
+
+.contact a {
+  padding: 12px 0;
+  color: #fff1dc;
+  font-weight: 600;
+  text-underline-offset: 6px;
+}
+
+.header :focus-visible,
+.menu :focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .links a:hover,
+  .contact a:hover {
+    color: #ffd561;
+  }
+
+  .order:hover {
+    background: #fff1dc;
+    color: #1d0c07;
+  }
+}
+
+.header {
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+:global(html[data-fiche]) .header {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 900px) {
+  .toggle {
+    top: 12px;
+    left: 10px;
+  }
+
+  .order {
+    min-height: 48px;
+    padding: 0 14px;
+    gap: 6px;
+    font-size: 0.82rem;
+    border-bottom-left-radius: 14px;
+  }
+
+  .plate {
+    right: -38vw;
+    width: 82vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s;
+  }
+
+  .menu[data-open] {
+    clip-path: none;
+    opacity: 1;
+  }
+}
