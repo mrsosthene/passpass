@@ -8,7 +8,7 @@ import styles from "./Intro.module.css";
 
 const infos = [
   ["Ouvert", "7J/7"],
-  ["Horaires", "12H - 00H"],
+  ["Horaires", "Dès 11H30"],
   ["Sur place", "Dégustation"],
   ["À emporter", "Disponible"],
   ["Livraison", "À domicile"],
@@ -25,7 +25,8 @@ const falling = [
   { id: "cuisse-poulet", x: 0.985, y: 0.5, size: 0.46, from: 120, to: -14, at: 0.2, m: null },
 ];
 
-const text = (id: string) => menuData.find((c) => c.id === id)!.description;
+const cuisine = menuData.find((c) => c.id === "plats-senegalais")!;
+const yassa = cuisine.items.find((i) => i.id === "yassa-poulet")!;
 const curved = "GOÛT UNIQUE • CUISINE SÉNÉGALAISE • ".repeat(4);
 
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
@@ -239,11 +240,11 @@ export default function Intro({ onMenu }: { onMenu: () => void }) {
         </svg>
         <div className={styles.left} data-line>
           <h2 className="font-display">Cuisine sénégalaise</h2>
-          <p>{text("plats-senegalais")}</p>
+          <p>{cuisine.description}</p>
         </div>
         <div className={styles.right} data-line>
-          <h2 className="font-display">Poulet frit croustillant</h2>
-          <p>{text("fast-food")}</p>
+          <h2 className="font-display">{yassa.name}</h2>
+          <p>{yassa.description}</p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/webp/menu/yassa-poulet.webp" alt="Yassa Poulet" loading="lazy" className={styles.dish} data-intro="dish" />

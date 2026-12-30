@@ -1669,9 +1669,9 @@ p {
    Refonte
    ========================================================================== */
 
-/* Première visite : le menu reste masqué le temps de rejoindre /welcome. */
-html[data-gate] body {
-  visibility: hidden;
+/* Scène d'accueil déjà vue pendant la visite : masquée dès le premier affichage. */
+html[data-vu] .pp-accueil {
+  display: none;
 }
 
 html[data-fiche],

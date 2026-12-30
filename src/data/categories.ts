@@ -33,14 +33,3 @@ export const categoryOfDish = (dish: string | null) =>
 /** Lien vers un plat précis ou vers le bar : il se passe de la page d'entrée. */
 export const isDirectLink = (params: { get(name: string): string | null }) =>
   Boolean(categoryOfDish(params.get("plat"))) || isDrinkTab(params.get("tab"));
-
-/** Garde la catégorie et le plat demandés en passant par /welcome. */
-export const withCurrentTab = (path: string) => {
-  const from = new URLSearchParams(window.location.search);
-  const to = new URLSearchParams();
-  for (const key of ["tab", "plat"]) {
-    const value = from.get(key);
-    if (value) to.set(key, value);
-  }
-  return to.size ? `${path}?${to}` : path;
-};

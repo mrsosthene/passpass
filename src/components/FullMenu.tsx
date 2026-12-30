@@ -66,7 +66,7 @@ export default function FullMenu({ onAddToCart, paused }: FullMenuProps) {
     <>
       <Showcase
         id="menu"
-        title={<h1 className="pp-menu-title">Le menu de Pass-Pass Restaurant</h1>}
+        title={<h1 className="pp-menu-title">Pass-Pass Restaurant à Saly : cuisine sénégalaise, fast-food et pizzas</h1>}
         categories={foodCategories}
         active={food}
         onCategory={pickFood}

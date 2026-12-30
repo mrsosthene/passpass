@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import FullMenu from "@/components/FullMenu";
@@ -10,17 +9,13 @@ import OrderModal from "@/components/OrderModal";
 import FloatingContact from "@/components/FloatingContact";
 import { MenuItem } from "@/data/menu";
 import { getDishMedia } from "@/data/dishMedia";
-import { isDirectLink, withCurrentTab } from "@/data/categories";
 
-/** `behind` : le menu suit la page d'entrée, sans y renvoyer. */
-export default function HomePageContent({ behind = false }: { behind?: boolean }) {
-  const router = useRouter();
-
+/** Le menu, le panier et la commande. */
+export default function HomePageContent() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isOrderOpen, setIsOrderOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
-  const [isRedirecting, setIsRedirecting] = useState(false);
 
   // Load initial cart from localStorage and flag client rendering
   useEffect(() => {
@@ -33,14 +28,7 @@ export default function HomePageContent({ behind = false }: { behind?: boolean }
         console.error(e);
       }
     }
-
-    // Check welcome screen seen flag in sessionStorage
-    const welcomeSeen = sessionStorage.getItem("passpass_welcome_seen");
-    if (!welcomeSeen && !behind && !isDirectLink(new URLSearchParams(window.location.search))) {
-      setIsRedirecting(true);
-      router.replace(withCurrentTab("/welcome"));
-    } else delete document.documentElement.dataset.gate;
-  }, [router, behind]);
+  }, []);
 
   // Save cart to localStorage whenever it changes
   useEffect(() => {
@@ -97,10 +85,6 @@ export default function HomePageContent({ behind = false }: { behind?: boolean }
   };
 
   const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-
-  if (isRedirecting) {
-    return <div style={{ backgroundColor: "#7e1433", minHeight: "100vh" }} />;
-  }
 
   return (
     <>
