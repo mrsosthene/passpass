@@ -7,14 +7,14 @@ import { foodCategories } from "@/data/categories";
 import styles from "./SiteHeader.module.css";
 
 interface SiteHeaderProps {
-  cartCount: number;
-  onCartToggle: () => void;
+  cartCount?: number;
+  onCartToggle?: () => void;
 }
 
 const links = [...foodCategories.map((c) => ({ href: `/?tab=${c.id}`, name: c.name })), { href: "/?tab=boissons", name: "Le Bar" }];
 
 /** Pas de barre : un menu discret à gauche, l'action dans l'angle. */
-export default function SiteHeader({ cartCount, onCartToggle }: SiteHeaderProps) {
+export default function SiteHeader({ cartCount = 0, onCartToggle }: SiteHeaderProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -39,8 +39,8 @@ export default function SiteHeader({ cartCount, onCartToggle }: SiteHeaderProps)
   const follow = (e: React.MouseEvent, href: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     setIsOpen(false);
-    // Le menu est sur l'accueil et sous la page d'entrée.
-    if ((pathname !== "/" && pathname !== "/welcome") || !(href.startsWith("/?tab=") || href === "/#menu")) return;
+    // Le menu animé est sur l'accueil, sous la scène d'entrée.
+    if (pathname !== "/" || !(href.startsWith("/?tab=") || href === "/#menu")) return;
     e.preventDefault();
     if (href !== "/#menu") window.history.pushState(null, "", pathname + href.slice(1));
     document.getElementById(href.endsWith("boissons") ? "bar" : "menu")?.scrollIntoView({
@@ -86,6 +86,7 @@ export default function SiteHeader({ cartCount, onCartToggle }: SiteHeaderProps)
           ))}
         </nav>
         <div className={styles.contact}>
+          <Link href="/menu" onClick={() => setIsOpen(false)}>Carte et prix</Link>
           <Link href="/contact" onClick={() => setIsOpen(false)}>Contact</Link>
           <a href="https://wa.me/221773824848" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="tel:+221773824848">+221 77 382 48 48</a>

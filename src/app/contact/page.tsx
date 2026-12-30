@@ -5,6 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CartSidebar, { CartItem } from "@/components/CartSidebar";
 import OrderModal from "@/components/OrderModal";
+import { address, openingHours, socials } from "@/data/site";
 
 export default function ContactPage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -223,8 +224,8 @@ export default function ContactPage() {
                   </svg>
                   <div>
                     <strong>Adresse :</strong><br />
-                    Mermoz, Avenue Cheikh Anta Diop,<br />
-                    Dakar, Sénégal
+                    {address.street},<br />
+                    {address.city}, {address.region}, Sénégal
                   </div>
                 </div>
               </div>
@@ -233,29 +234,21 @@ export default function ContactPage() {
             <div className="contact-info-section">
               <h2 className="contact-info-section-title">Heures d'ouverture</h2>
               <div className="contact-info-list" style={{ gap: "10px", fontSize: "0.95rem" }}>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span>Lundi - Jeudi :</span>
-                  <strong>11h30 - 23h30</strong>
-                </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span>Vendredi - Samedi :</span>
-                  <strong>11h30 - 01h00</strong>
-                </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span>Dimanche :</span>
-                  <strong>12h00 - 23h30</strong>
-                </div>
+                {openingHours.map((slot) => (
+                  <div key={slot.label} style={{ display: "flex", justifyContent: "space-between" }}>
+                    <span>{slot.label} :</span>
+                    <strong>{slot.text}</strong>
+                  </div>
+                ))}
               </div>
             </div>
 
             <div className="contact-info-section">
               <h2 className="contact-info-section-title">Suivez-nous</h2>
               <div style={{ display: "flex", gap: "16px", marginTop: "4px" }}>
-                <a href="#" style={{ color: "var(--gold)", textDecoration: "none", fontSize: "0.95rem" }} className="hover-gold">Instagram</a>
-                <span style={{ color: "rgba(255,255,255,0.2)" }}>|</span>
-                <a href="#" style={{ color: "var(--gold)", textDecoration: "none", fontSize: "0.95rem" }} className="hover-gold">Facebook</a>
-                <span style={{ color: "rgba(255,255,255,0.2)" }}>|</span>
-                <a href="#" style={{ color: "var(--gold)", textDecoration: "none", fontSize: "0.95rem" }} className="hover-gold">TikTok</a>
+                {socials.map((social) => (
+                  <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--gold)", textDecoration: "none", fontSize: "0.95rem" }} className="hover-gold">{social.name}</a>
+                ))}
               </div>
             </div>
           </div>
@@ -264,7 +257,7 @@ export default function ContactPage() {
         {/* Gallery Section */}
         <section className="contact-gallery-section">
           <h2 className="contact-gallery-title">Notre Restaurant</h2>
-          <p className="contact-gallery-subtitle">Découvrez l'ambiance chaleureuse de notre site à Dakar</p>
+          <p className="contact-gallery-subtitle">Découvrez l'ambiance chaleureuse de notre restaurant à Saly</p>
           
           <div className="contact-gallery-slider">
             <div 
@@ -301,7 +294,7 @@ export default function ContactPage() {
           <h2 className="contact-map-title">Où nous trouver</h2>
           <div className="contact-map-container">
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.3905096180635!2d-17.47225132398516!3d14.712683973943372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec172f3d2f97bd2d%3A0xe54fb7a21f7bb9c!2sAvenue%20Cheikh%20Anta%20Diop%2C%20Dakar%2C%20S%C3%A9n%C3%A9gal!5e0!3m2!1sfr!2ssn!4v1700000000000!5m2!1sfr!2ssn" 
+              src="https://www.google.com/maps?q=Restaurant+Pass+Pass+Saly+S%C3%A9n%C3%A9gal&hl=fr&output=embed" 
               className="contact-map-iframe"
               allowFullScreen={true} 
               loading="lazy" 
